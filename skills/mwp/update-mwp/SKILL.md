@@ -26,7 +26,7 @@ Update MWP structure files when a project changes.
 4. **Update only the files that need changing.** For each change:
    - New workspace → create [workspace]/CONTEXT.md, add a row to the routing table in AGENTS.md
    - Removed workspace → remove the folder reference from AGENTS.md routing table
-   - Changed tools or integrations → update the relevant workspace CONTEXT.md and the Skills column in the routing table
+   - Changed tools or integrations → update the CONTEXT.md of the workspace that uses it and the Skills column in the routing table
    - Changed naming conventions → update NON-NEGOTIABLES.md Naming Conventions
    - Changed cross-workspace flow → update the AGENTS.md row that names the other project
 

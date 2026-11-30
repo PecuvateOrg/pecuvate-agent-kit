@@ -14,7 +14,11 @@ HISTORY = r"\b(20\d\d-\d\d-\d\d|was \w+|retired|replaced|moved (out of|from|to)|
 SHOUT = r"(⚠️|🔴|\bCRITICAL\b|\bIMPORTANT\b|\b[A-Z]{5,}\b(?<!AGENTS)(?<!CONTEXT))"
 TRIGGER = r"^\W*(\*\*)?(before|when|if|after|on|never|always|only|for|to)\b"
 VERB = r"\b(read|run|use|go to|open|ask|stop|refuse|write|commit|check|route|report|follow|load|put|keep|move|send|add|call|never|do not|don't)\b"
-OK_CAPS = {"AGENTS", "CONTEXT", "MEMORY", "README", "DEVLOG", "NON", "NEGOTIABLES", "SKILL", "GUIDE", "MWP", "ICM", "CNS", "PALS"}
+OK_CAPS = {"AGENTS", "CONTEXT", "MEMORY", "README", "DEVLOG", "NON", "NEGOTIABLES", "SKILL", "GUIDE", "MWP", "ICM", "CNS", "PALS",
+           "CLAUDE", "JSONL", "POSIX"}
+# SQL keywords in prose (e.g. "an UPDATE ... WHERE" step) name syntax, not emphasis.
+SQL_CAPS = {"SELECT", "INSERT", "UPDATE", "DELETE", "WHERE", "VALUES", "GROUP", "ORDER", "LIMIT", "HAVING",
+            "DISTINCT", "INTERVAL", "REVOKE", "GRANT", "UNION", "INNER", "OUTER", "RETURNING"}
 
 
 def check(path):
@@ -34,7 +38,9 @@ def check(path):
         if re.search(HISTORY, low):
             warns.append((n, "history/date: move to DEVLOG.md or decisions.md", line))
         for m in re.finditer(SHOUT, bare):
-            if m.group(0) not in OK_CAPS:
+            word = m.group(0)
+            is_filename = re.match(r"\.[a-z]", bare[m.end():])  # CLAUDE.md, not "NOTHING."
+            if word not in OK_CAPS and word not in SQL_CAPS and not is_filename:
                 shouts += 1
         if line.startswith("|"):
             continue

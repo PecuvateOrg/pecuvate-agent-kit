@@ -1,6 +1,6 @@
 ---
 name: init-mwp
-description: Route to the correct MWP initialisation skill based on project type. Use this skill whenever a user wants to set up a new project with MWP structure, scaffold MWP files, or says /init-mwp. Reads the project, asks what it's for, matches to a type, and hands off to the appropriate type-specific init skill. Trigger even if the user just says "initialise this project" or "set up MWP here".
+description: Route to the correct MWP initialisation skill based on project type. Use this skill whenever a user wants to set up a new project with MWP structure, scaffold MWP files, or says /init-mwp. Reads the project, asks what it's for, matches to a type, and hands off to the init skill for that type. Trigger even if the user just says "initialise this project" or "set up MWP here".
 ---
 
 **Before doing anything else:** confirm `~/.claude/mwp-spec/spec/CONTEXT.md` is readable. If it is not, stop and tell the user to finish the spec-install step in this repo's INSTALL.md — do not improvise MWP structure from memory.
@@ -21,7 +21,7 @@ Route to the correct MWP initialisation skill based on project type.
 
 4. **Confirm the match.** Tell the user which type was matched and which skill will run. Example: "This looks like a developer project — I'll use init-mwp-developer. Does that sound right?"
 
-5. **Hand off to the matched skill.** Invoke the appropriate skill:
+5. **Hand off to the matched skill.** Invoke the skill for that type:
    - Web app / developer → /init-mwp-developer
    - Automation / workflow → /init-mwp-automation
    - CMS / content backend → /init-mwp-cms
