@@ -78,4 +78,4 @@ Audit an existing project's MWP structure against the framework principles.
 - Do not modify any files during an audit — report only.
 - Flag issues by file and section, not just generally.
 - **Never define a check here.** Cite an id from `checklist.md`. If a needed check does not exist, add it there first.
-- A check you did not run is reported as SKIPPED with the reason. Omitting it reads as a pass.
+- A check you did not run is reported as `SKIPPED` with the reason. Omitting it reads as a pass.
