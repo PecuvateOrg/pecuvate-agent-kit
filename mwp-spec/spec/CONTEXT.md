@@ -18,6 +18,7 @@ is no second standard to reconcile.
 | [layers.md](./layers.md) | The context hierarchy and each file type's cost profile | Deciding *which* file something belongs in |
 | [session-memory.md](./session-memory.md) | Opt-in shared recording, recall and vault routing | Adopting cross-agent session memory |
 | [file-set.md](./file-set.md) | Which files a project carries, hub vs leaf, casing, **declaring a credential source** | Scaffolding or auditing a project root |
+| [instruction-style.md](./instruction-style.md) | How a line in an agent-loaded file is worded: trigger → verb → object, the wordlist, what moves out | Writing or editing any AGENTS.md, NON-NEGOTIABLES.md, SKILL.md or hook text |
 | [naming.md](./naming.md) | Filenames and identifiers | Creating any new file |
 | [metadata.md](./metadata.md) | Frontmatter fields and which documents carry them | Creating or trusting a document |
 | [workspaces.md](./workspaces.md) | How the hierarchy is shaped per kind of work | Designing a project's internal structure |

@@ -254,6 +254,13 @@ NON-NEGOTIABLES.md exists to prevent.
 |---|---|---|---|
 | `project-layer-delivered` | Where sessions launch from a parent directory, the harness delivers each project's `AGENTS.md` chain on the first tool call of *any* kind that touches the project — not only file-tool reads (`spec/layers.md` § "Consequence: a project file below the launch point is lowest-reliability") | from the launch directory, touch a project only through a shell command; the project's `AGENTS.md` must arrive in that turn | WARN |
 
+## Instruction style
+
+| id | Check | Measured by | Severity |
+|---|---|---|---|
+| `instruction-style-lint` | Every `AGENTS.md` and `NON-NEGOTIABLES.md` lints clean against `spec/instruction-style.md` (no hedge words, at most one emphasis marker) | `python3 -I tools/lint-instructions.py <file>` exits 0 | WARN |
+| `instruction-style-prose` | Text outside tables is about 3 KB or less, and holds no dated history | the same lint's WARN lines | WARN |
+
 ## Duplication
 
 | id | Check | Measured by | Severity |
