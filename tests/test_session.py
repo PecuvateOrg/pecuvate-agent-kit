@@ -87,7 +87,7 @@ class Session(unittest.TestCase):
         shared = {"AGENTS.md", "NON-NEGOTIABLES.md", "CONTEXT.md", "gotchas.md", "decisions.md", "tasks.md",
                   "memory.md", "DEVLOG.md"}
         leaf = shared | {"README.md", "agent-roles.md", "skills.md"}
-        for folder, expected in ((self.ws, shared), (self.ws / "Group", shared), (site, leaf)):
+        for folder, expected in ((self.ws, shared | {"file-guide.md"}), (self.ws / "Group", shared), (site, leaf)):
             self.assertEqual({f.name for f in folder.glob("*.md")}, expected)
             for f in folder.glob("*.md"):
                 self.assertNotIn("{{", f.read_text(encoding="utf-8"), f)
@@ -105,6 +105,21 @@ class Session(unittest.TestCase):
         named = set(re.findall(r"`/([a-z-]+)`", (self.ws / "AGENTS.md").read_text(encoding="utf-8")))
         self.assertGreater(len(named), 5)
         self.assertEqual({n for n in named if not (self.skills / n / "SKILL.md").exists()}, set())
+
+    def test_sorting_check_finds_a_lost_rule_and_accepts_a_moved_one(self):
+        moved = "audit-mwp/scripts/moved.py"
+        site = self.ws / "Site One"
+        site.mkdir()
+        (site / "AGENTS.md").write_text("# Site\n\n- Never deploy on Friday.\n1. Prices are in pounds.\n")
+        copy = self.py(moved, "save", site).strip()
+        self.assertIn("-- 0 lines", self.py(moved, "check", copy, site))
+        (site / "AGENTS.md").write_text("# Site\n")
+        (site / "NON-NEGOTIABLES.md").write_text("## Rules\n\n- Never deploy on **Friday**.\n")
+        out = self.py(moved, "check", copy, site, rc=1)
+        self.assertIn("AGENTS.md:4: 1. Prices are in pounds.", out)
+        self.assertIn("-- 1 lines", out)
+        (self.ws / "NON-NEGOTIABLES.md").write_text("- Prices are in pounds.\n")
+        self.assertIn("-- 0 lines", self.py(moved, "check", copy, site, self.ws))
 
     def test_install_for_another_agent(self):
         shutil.rmtree(self.home / ".claude")

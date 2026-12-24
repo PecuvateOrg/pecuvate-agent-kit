@@ -56,7 +56,7 @@ The MWP skills:
 | `/init-mwp-content` | Scaffolds a content creator project (video, written, social) |
 | `/init-mwp-hub` | Scaffolds a parent hub workspace that owns other project repos |
 | `/init-mwp-tool` | Scaffolds a Claude Code skill or developer tool project |
-| `/audit-mwp` | Audits an existing project's MWP structure and content quality |
+| `/audit-mwp` | Checks that every file holds what it should, in one project or all of them, then offers to move what is misplaced |
 | `/update-mwp` | Updates MWP files when a project's structure changes |
 | `/mwp-health` | Workspace-wide MWP compliance scanner — PASS/WARN/FAIL plus a migration plan |
 

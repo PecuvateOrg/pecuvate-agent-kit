@@ -3,7 +3,8 @@ name: setup-workspace
 description: "Set up the whole working environment in the folder that holds someone's projects: routing, non-negotiables, gotchas, decisions, tasks, memory and DEVLOG, ready-written, for the main folder and for each project. Use right after installing this kit, or when the user says /setup-workspace, \"set up my workspace\", \"set up my environment\", \"add the project structure\", \"where are my non-negotiables?\", or when a project has no AGENTS.md or NON-NEGOTIABLES.md."
 ---
 
-Works on new and existing projects. It only adds files; it never moves code or changes a file that exists.
+Works on new and existing projects. It adds files and never moves code. It changes an existing file only if the
+user agrees to have it sorted.
 Where `python3` is missing (usual on Windows), use `python`.
 
 ---
@@ -32,7 +33,9 @@ python3 ~/.claude/skills/setup-workspace/scripts/scaffold.py project "<project f
 ```
 
 Show the user, in plain words: the main folder's new files; each project found, what it seems to be, and its
-new files; anything already there that will be kept. Ask which projects to include. If a project's repo is
+new files; anything already there that will be kept. If an existing `AGENTS.md` or `CLAUDE.md` holds more than
+routing (rules, lessons, how-to steps), say so and offer to sort it: show a few lines and where each belongs, using
+the table in `~/.claude/skills/setup-workspace/starter/workspace/file-guide.md.template`. Ask which projects to include. If a project's repo is
 public, ask for a private folder for its DEVLOG, memory and tasks, and pass it as `--private-docs`.
 
 ### 3. Create the main folder's files
@@ -44,7 +47,8 @@ Run the workspace command without `--dry-run`. Then fill in from what you read i
 - `decisions.md`: only preferences the user has stated.
 
 If a file was `kept`, read it, tell the user what the starter version has that theirs lacks, and add only what
-they agree to.
+they agree to. If they agreed to sorting, follow *Sorting* in `~/.claude/skills/audit-mwp/SKILL.md`, here and for
+each project in step 4.
 
 ### 4. Create each project's files
 
