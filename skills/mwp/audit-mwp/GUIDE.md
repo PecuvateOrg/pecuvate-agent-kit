@@ -7,7 +7,7 @@ Checks a project's AGENTS.md, CONTEXT.md files, memory.md, and agent instruction
 ## Overview
 
 **What it does:**
-Reads the project's MWP files and checks each one against the framework spec. Returns a structured report of issues in three categories: missing, misplaced, and oversized. Does not modify any files.
+Reads the project's MWP files and checks each one against the framework spec. Returns a structured report of issues in three categories: missing, misplaced, and oversized. Then offers to move misplaced content to the right files, changing nothing without a yes.
 
 **When to use it:**
 - When onboarding to an existing project and unsure if it's set up correctly
@@ -15,7 +15,7 @@ Reads the project's MWP files and checks each one against the framework spec. Re
 - Periodically to catch drift between the project structure and the framework rules
 
 **When NOT to use it:**
-- To fix MWP issues — the audit only reports; use `/update-mwp` to make changes
+- After adding or renaming a workspace or tool — use `/update-mwp`
 - On a brand new project with no MWP files yet — use `/init-mwp` instead
 
 ---
@@ -72,5 +72,5 @@ Each issue is flagged by file and section — not just "something's wrong with A
 | Symptom | Check |
 |---|---|
 | Spec not found | Verify `~/.claude/mwp-spec/spec/CONTEXT.md` exists — see this repo's INSTALL.md |
-| Audit reports everything as missing | AGENTS.md may not follow MWP structure at all — run `/init-mwp` to scaffold from scratch |
+| Audit reports everything as missing | AGENTS.md may not follow MWP structure at all — say yes to the fix, which creates the missing files and sorts what is there |
 | Unsure whether a finding is a real issue | Cross-reference against the spec directly for the definitive answer |

@@ -38,5 +38,6 @@ Rules for every agent, in every project in this folder. A project may add strict
 ## Records
 
 - Write what you learn to these files, never to an agent's private memory, so every agent sees it: traps in `gotchas.md`, settled choices in `decisions.md`, open work in `tasks.md`, history in `DEVLOG.md`, the hand-over in `memory.md`. Use the project's own file when it concerns one project.
+- Keep `AGENTS.md` to routing. Before adding a rule or note anywhere, check `file-guide.md` for its file.
 - Each fact has one home. Link to it elsewhere; never copy it.
 - When you create a project, add it to `AGENTS.md` and `CONTEXT.md` here before the session ends.

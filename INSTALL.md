@@ -90,4 +90,5 @@ and follow it.
 
 Pull this repo, then run the same install command with `--replace`. Your previous
 copies are kept in `<folder>/mwp-kit-backup/`, and your `known-exceptions.md` is
-carried over. Then do step 4 if the main folder has no `NON-NEGOTIABLES.md` yet.
+carried over. Then offer step 4: if the main folder has no `file-guide.md` yet, setup adds it and any other
+missing file. Tell the user they can say "audit my workspace" to check that every file is used as intended.

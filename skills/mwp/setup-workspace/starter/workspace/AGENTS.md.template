@@ -7,6 +7,8 @@ Routing only. Find the task, then read its "Read first" files in order.
 | **Before any work here** | `.` | `NON-NEGOTIABLES.md` |
 | Before working in a project | the project's folder | its `AGENTS.md`, then its `NON-NEGOTIABLES.md` |
 | Find a project, or see what each one is | `.` | `CONTEXT.md` |
+| Before adding or moving a rule, lesson or lasting note | `.` | `file-guide.md` |
+| Check that every file is used properly: "audit my workspace" | `/audit-mwp` | its `SKILL.md` |
 | Before changing shared files, or when something keeps failing | `.` | `gotchas.md` |
 | A settled choice, or how the owner likes to work | `.` | `decisions.md` |
 | Open work across every project: "what's outstanding?" | `/outstanding` | its `SKILL.md` |

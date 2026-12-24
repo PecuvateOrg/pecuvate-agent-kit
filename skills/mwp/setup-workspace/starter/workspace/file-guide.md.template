@@ -1,0 +1,28 @@
+# Where things go
+
+What each file is for, in this folder and in every project. Read this before adding or moving a rule, a lesson or any other lasting note.
+
+| File | What belongs in it | What does not |
+|---|---|---|
+| `AGENTS.md` | Routing: one line on what this is, a table of task → where to go and what to read first, and a few facts such as how it deploys | Rules, how-to steps, status, history, long descriptions |
+| `NON-NEGOTIABLES.md` | Rules that hold for every task here, and naming conventions | Rules for one folder only (that folder's `CONTEXT.md`) |
+| `CONTEXT.md` | What is in this folder; in a subfolder, also how its work is done and the rules that apply only there | Status, progress, rules for the whole project |
+| `gotchas.md` | Traps and lessons, each with the fix | General rules |
+| `decisions.md` | Settled choices with date, who decided and why; how the owner likes to work | Ideas nobody has agreed |
+| `tasks.md` | Open work, one line each | Finished work |
+| `memory.md` | Where things stand, for the next session | History, lessons, anything another file already says |
+| `DEVLOG.md` | What happened, by date | Rules and open work |
+| `README.md` | What the project is, for a person | Instructions for the agent |
+| `skills.md`, `agent-roles.md` | The skills this project uses; what each agent may and may not do | How a skill works |
+
+To place a line, ask in this order:
+
+1. Does it say where to go or what to read for a task? `AGENTS.md`
+2. Must it be followed on every task? `NON-NEGOTIABLES.md`
+3. Is it a trap someone fell into? `gotchas.md`
+4. Is it a choice that was made? `decisions.md`
+5. Is it work still to do? `tasks.md`
+6. Is it how to do one kind of work? The `CONTEXT.md` of the folder where that work happens, or a skill if it has many steps
+7. Is it where things stand today? `memory.md`. What happened? `DEVLOG.md`
+
+A rule for every project goes in the main folder's file. A rule for one project goes in that project's file. Each thing is written once.
