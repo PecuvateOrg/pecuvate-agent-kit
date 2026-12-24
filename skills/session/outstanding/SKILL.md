@@ -30,6 +30,9 @@ run `workspace.py set "<folder>"` from the same scripts folder.
 python3 ~/.claude/skills/outstanding/scripts/collect.py --days 7
 ```
 
+This reads Claude Code history only. With another agent it reports SKIPPED; carry on, because the
+`tasks.md` files are the record.
+
 For each `NEXT:` item, check whether a `tasks.md` already has it. If not, and no `since:` commit or
 DEVLOG entry shows it was done, list it as **Not yet recorded**.
 

@@ -3,19 +3,19 @@
 ## About
 
 ### What it is
-A public collection of Claude Code skills that Pecuvate built and uses itself, made generic so anyone can use them. The first family is MWP — the Model Workspace Protocol.
+A public collection of AI coding agent skills that Pecuvate built and uses itself, made generic so anyone can use them. The first family is MWP — the Model Workspace Protocol.
 
 ### What it's for
 To share working tools, not theory: skills proven on real projects, without the internal names and paths they were first written against.
 
 ### How it works
-Each family of skills installs into your own Claude Code setup and works standalone. See *Installing* below.
+Each family of skills installs into your own agent's setup (Claude Code, Codex, Gemini CLI, Cursor, Copilot and others) and works standalone. See *Installing* below.
 
-A growing public collection of Pecuvate's Claude Code skills. **MWP is the
+A growing public collection of Pecuvate's AI agent skills. **MWP is the
 first family shipped.**
 
 PecuvateAgentKit exists so skills built and used internally at Pecuvate can be
-shared with anyone running Claude Code, without dragging along the internal
+shared with anyone using an AI coding agent, without dragging along the internal
 paths, company names, and workspace-specific assumptions those skills were
 originally written against. Each family in this repo has been genericized so
 it works standalone in your own environment.
@@ -94,16 +94,11 @@ the standard itself.
 ## Installing
 
 1. Clone this repo.
-2. Ask your AI coding agent (Claude Code, or any agent that can follow written
-   instructions and move files) to follow [`INSTALL.md`](./INSTALL.md).
+2. Ask your AI coding agent to follow [`INSTALL.md`](./INSTALL.md).
 
-No manual file copying is required — `INSTALL.md` is written as literal
-step-by-step instructions for an agent to execute on your behalf.
-
-**Not using Claude Code?** You don't need it — see
-["If your agent isn't Claude Code"](./INSTALL.md#if-your-agent-isnt-claude-code)
-in `INSTALL.md` for how any AI coding agent can translate these skills into
-its own native format.
+It works with any agent that can read files and run commands, including Claude Code,
+Codex, Gemini CLI, Cursor and GitHub Copilot. `INSTALL.md` tells the agent where its
+own skills folder is; there is nothing to copy by hand.
 
 ---
 

@@ -4,7 +4,8 @@
     workspace.py set <folder>    # save it (once, at install)
     workspace.py show            # print it, and where the setting came from
 
-Order: --root on the calling script, then $MWP_WORKSPACE_ROOT, then ~/.claude/mwp-workspace-root.
+Order: --root on the calling script, then $MWP_WORKSPACE_ROOT, then the saved file
+`mwp-workspace-root` in the agent folder the skills are installed in (~/.claude or ~/.agents).
 With none of these the scripts stop with an error: a guess would report "nothing outstanding"
 about the wrong folder.
 """
@@ -12,7 +13,7 @@ import os
 import sys
 from pathlib import Path
 
-CONFIG = Path.home() / ".claude" / "mwp-workspace-root"
+CONFIG = Path(__file__).absolute().parents[3] / "mwp-workspace-root"
 SKIP_DIRS = {"node_modules", ".git", ".next", ".venv", "venv", "dist", "build", "vendor", "archive"}
 
 

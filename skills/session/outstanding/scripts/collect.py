@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The last `Next:` line of each recent Claude Code session in the workspace.
 
-A backup for /outstanding: it catches follow-ups a closeout mentioned but never wrote to a
+Other agents keep their history elsewhere, so for them this reports SKIPPED. A backup for /outstanding: it catches follow-ups a closeout mentioned but never wrote to a
 tasks.md. Under each one are the commits made in that folder since, to help judge if it is done.
 
     collect.py [--days 7] [--json] [--root <folder>]
@@ -11,6 +11,7 @@ import datetime as dt
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import workspace
@@ -61,6 +62,11 @@ def main():
     ap.add_argument("--root")
     a = ap.parse_args()
     top = workspace.root(a.root)
+    if not TRANSCRIPTS.is_dir():
+        print("SKIPPED: no Claude Code session history here, and this check reads no other agent's",
+              file=sys.stderr)
+        print("[]" if a.json else "== 0 sessions checked")
+        return
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=a.days)
     recent = [f for f in TRANSCRIPTS.glob("*/*.jsonl") if f.stat().st_mtime >= cutoff.timestamp()]
     found = [x for x in map(next_line, recent)
@@ -71,7 +77,7 @@ def main():
     if a.json:
         print(json.dumps(found, indent=1))
         return
-    print(f"== {len(found)} sessions with a Next: line in the last {a.days} days")
+    print(f"== {len(found)} Claude Code sessions with a Next: line in the last {a.days} days")
     for x in found:
         print(f"\n[{x['ts'][:10]}] {x['cwd']}  (session {x['session']})\n  NEXT: {x['next']}")
         for c in x["commits_since"]:

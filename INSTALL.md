@@ -1,90 +1,59 @@
 # Installing PecuvateAgentKit
 
 **This file is written as literal step-by-step instructions for an AI coding
-agent to execute on behalf of a user who just cloned this repo.** If you are
-an agent reading this because the user asked you to "follow INSTALL.md" (or
-similar), carry out the steps below in order and report what you did at the
-end.
+agent to execute on behalf of a user who just cloned this repo.** The kit works
+with any agent that can read files and run commands. If you are an agent reading
+this because the user asked you to "follow INSTALL.md" (or similar), carry out the
+steps in order and report what you did at the end.
+
+You need Python 3.9+ and git 2.22+. On Windows, use `python` where this says
+`python3`. The GitHub CLI (`gh`) is optional; without it, pull request checks are
+reported as skipped. The content skills' scripts need Node 20+.
 
 ---
 
 ## Steps
 
-### 1. Install the skills
+### 1. Choose the folder for your agent
 
-Copy the *contents* of `skills/mwp/` — that is, each of the 10 skill
-subfolders individually (`init-mwp/`, `init-mwp-developer/`,
-`init-mwp-automation/`, `init-mwp-cms/`, `init-mwp-content/`, `init-mwp-hub/`,
-`init-mwp-tool/`, `audit-mwp/`, `update-mwp/`, `mwp-health/`) — into:
+| Agent | Install to |
+|---|---|
+| Claude Code, Cursor | `~/.claude` |
+| Codex, Gemini CLI, GitHub Copilot | `~/.agents` |
+| Any other agent | the folder whose `skills/` subfolder it reads; if it has none, `~/.agents` |
 
-- `~/.claude/skills/` on macOS/Linux
-- `%USERPROFILE%\.claude\skills\` on Windows
+You know which agent you are, so choose without asking. If the user works with
+agents from both rows, install to both.
 
-**Do not copy the `mwp` wrapper folder itself** — only its children. The
-result should be `~/.claude/skills/init-mwp/`, `~/.claude/skills/audit-mwp/`,
-and so on, sitting directly under `skills/`, not nested inside an `mwp/`
-subfolder.
+### 2. Install
 
-If a folder with a given skill's name already exists at the destination, skip
-copying that one skill and note it — do not overwrite silently. Report to the
-user which skills (if any) were skipped, so they can decide whether to
-overwrite the existing copy by hand.
-
-### 1b. Install the content skills (optional)
-
-Copy each subfolder of `skills/content/` (`content-pipeline/`, `social-connect/`)
-into the same skills folder as step 1, with the same rule: children only, skip
-and report any that already exist. `social-connect/scripts/` needs Node 20+ and
-has no dependencies.
-
-### 1c. Install the session skills
-
-Copy each subfolder of `skills/session/` (`closeout/`, `outstanding/`, `git-sweep/`) into the same
-skills folder as step 1, with the same rule: children only, skip and report any that already exist.
-They share scripts, so install all three. If one was skipped, tell the user the other two may not work
-with their existing copy.
-
-They need Python 3.9+ and git 2.22+. The GitHub CLI (`gh`) is optional; without it, pull request checks are
-reported as skipped. On Windows, use `python` where these steps say `python3`.
-
-Ask the user which folder holds their projects, then save it:
+Ask the user which folder holds their projects. Then, from this repo's folder:
 
 ```bash
-python3 ~/.claude/skills/outstanding/scripts/workspace.py set "<folder>"
+python3 install.py --to <folder from step 1> --workspace "<their projects folder>"
 ```
 
-### 2. Install the spec
+This installs the MWP, session and content skills, and the spec. To leave out the
+content skills, add `--skip content`.
 
-Copy the whole `mwp-spec/` folder into:
-
-- `~/.claude/mwp-spec/` on macOS/Linux
-- `%USERPROFILE%\.claude\mwp-spec\` on Windows
-
-Every shipped skill reads from this installed path (`~/.claude/mwp-spec/...`),
-not from wherever this cloned repo happens to live. The spec must be at this
-exact location for the skills to find it.
+It never overwrites. If it prints `SKIPPED`, tell the user which skills were
+already there and ask before running it again with `--replace`, which moves the old
+copies to a backup folder first.
 
 ### 3. Verify
 
-Confirm both of the following exist and are readable before reporting success:
-
-- `~/.claude/skills/init-mwp/SKILL.md`
-- `~/.claude/mwp-spec/spec/CONTEXT.md`
-
-If either is missing, re-check steps 1–2 before continuing.
-
-Then run these. Each must finish without an error; a new workspace shows `0 open`:
+Each must finish without an error. A new workspace shows `0 open`:
 
 ```bash
-python3 ~/.claude/skills/outstanding/scripts/tasks.py list
-python3 ~/.claude/skills/git-sweep/scripts/sweep.py status
+python3 <folder>/skills/outstanding/scripts/tasks.py list
+python3 <folder>/skills/git-sweep/scripts/sweep.py status
 ```
+
+Confirm `<folder>/mwp-spec/spec/CONTEXT.md` exists.
 
 ### 4. Reload
 
-Tell the user to restart or reload their Claude Code session so it picks up
-the newly installed skills. Skills already loaded into a running session will
-not be detected until it restarts.
+Tell the user to restart their agent so it picks up the new skills.
 
 ---
 
@@ -95,40 +64,20 @@ session and `/outstanding` to see what is left.
 
 ---
 
-## If your agent isn't Claude Code
+## If your agent doesn't load skills by itself
 
-Steps 1–4 above are Claude Code's own convention (`~/.claude/skills/`,
-`~/.claude/mwp-spec/`) — a different tool won't read from those paths and
-won't have an equivalent auto-triggering skill format. You don't need
-Claude Code to use this repo, but you do need your agent to do a translation
-step instead of a file-copy step:
+A skill is a folder with a `SKILL.md`: plain instructions any agent can follow.
+Install to `~/.agents` as above, then add this to the instruction file your agent
+reads at the start of every session (often a global or project `AGENTS.md`):
 
-1. **Don't copy files into `~/.claude/`.** Leave this cloned repo where it
-   is, or copy just `mwp-spec/` somewhere stable inside your own project
-   (e.g. `docs/mwp-spec/`) — pick one location and keep it fixed.
+```markdown
+Skills are in `~/.agents/skills/`. When the user's request matches the `description:` at the
+top of a `SKILL.md` there, or they name the skill (`/closeout`, "close out"), read that file
+and follow it.
+```
 
-2. **For each skill you want** (`skills/mwp/<name>/SKILL.md` +
-   `GUIDE.md`), read both files and translate them into your tool's own
-   instruction format — a Cursor `.cursor/rules/<name>.mdc`, a Windsurf
-   `.windsurfrules` entry, a `.github/copilot-instructions.md` section,
-   an Aider convention file, or whatever your tool actually reads.
-   Preserve, at minimum:
-   - the frontmatter `description:` — it's the trigger condition (when
-     this should activate)
-   - the precondition line about confirming the spec is readable
-   - the numbered steps in order
-   - any reference to `~/.claude/mwp-spec/...` — rewrite every one of
-     these to wherever you actually put `mwp-spec/` in step 1. This is
-     the one thing most likely to silently break in translation: a
-     skill that still points at `~/.claude/mwp-spec/spec/CONTEXT.md`
-     after being moved into a Cursor rule will fail the precondition
-     check (correctly) rather than reading the wrong file — if that
-     happens, look for a missed path rewrite before assuming the spec
-     didn't install.
+## Updating
 
-3. **No auto-triggering?** Some tools don't support conditional
-   activation the way Claude Code skills do. In that case, just tell
-   your agent directly: "read `skills/mwp/init-mwp/SKILL.md` in this
-   repo and follow it" — the file works as a plain instruction set with
-   zero translation needed, you just lose the automatic "this fires when
-   I say X" behaviour.
+Pull this repo, then run the same install command with `--replace`. Your previous
+copies are kept in `<folder>/mwp-kit-backup/`, and your `known-exceptions.md` is
+carried over.

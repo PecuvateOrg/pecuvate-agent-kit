@@ -24,16 +24,20 @@ class Session(unittest.TestCase):
         base = Path(self.tmp.name).resolve()
         self.home, self.ws = base / "home", base / "My Work"
         self.skills = self.home / ".claude" / "skills"
-        for family in ("mwp", "session"):
-            for skill in (KIT / "skills" / family).iterdir():
-                shutil.copytree(skill, self.skills / skill.name)
-        shutil.copytree(KIT / "mwp-spec", self.home / ".claude" / "mwp-spec")
+        self.home.mkdir()
         self.ws.mkdir()
         self.env = {**os.environ, "HOME": str(self.home), "USERPROFILE": str(self.home),
                     "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull,
                     "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com",
                     "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.com"}
         self.env.pop("MWP_WORKSPACE_ROOT", None)
+        self.install("~/.claude")
+
+    def install(self, to, *args):
+        r = subprocess.run([sys.executable, str(KIT / "install.py"), "--to", to, *map(str, args)],
+                           capture_output=True, text=True, encoding="utf-8", env=self.env)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        return r.stdout
 
     def py(self, script, *args, rc=0, env=None):
         r = subprocess.run([sys.executable, str(self.skills / script), *map(str, args)],
@@ -69,6 +73,34 @@ class Session(unittest.TestCase):
                 if not (self.home / ref).exists():
                     missing.append(f"{doc.relative_to(self.skills)}: {ref}")
         self.assertEqual(missing, [])
+
+    def test_install_for_another_agent(self):
+        shutil.rmtree(self.home / ".claude")
+        self.install("~/.agents", "--workspace", self.ws)
+        base = self.home / ".agents"
+        self.assertFalse((self.home / ".claude").exists())
+        left = [str(f) for f in base.rglob("*") if f.is_file() and b"~/.claude/" in f.read_bytes()]
+        self.assertEqual(left, [])
+        refs = {ref for doc in base.rglob("*.md")
+                for ref in re.findall(r"~/(\.agents/[\w./-]+\.\w+)", doc.read_text(encoding="utf-8"))}
+        self.assertGreater(len(refs), 10)
+        self.assertEqual([r for r in refs if not (self.home / r).exists()], [])
+        self.skills = base / "skills"
+        self.assertIn("0 open", self.py("outstanding/scripts/tasks.py", "list"))
+        self.assertIn("SKIPPED", self.py("outstanding/scripts/collect.py"))
+
+    def test_reinstall_keeps_the_users_changes(self):
+        mine = self.skills / "closeout" / "SKILL.md"
+        mine.write_text("mine")
+        exceptions = self.home / ".claude" / "mwp-spec" / "conformance" / "known-exceptions.md"
+        exceptions.write_text("ours")
+        self.assertIn("SKIPPED", self.install("~/.claude"))
+        self.assertEqual(mine.read_text(), "mine")
+        self.install("~/.claude", "--replace")
+        self.assertIn("name: closeout", mine.read_text(encoding="utf-8"))
+        self.assertEqual(exceptions.read_text(), "ours")
+        backup = next((self.home / ".claude" / "mwp-kit-backup").iterdir())
+        self.assertEqual((backup / "closeout" / "SKILL.md").read_text(), "mine")
 
     def test_unset_or_missing_workspace_is_an_error(self):
         for script, args in (("outstanding/scripts/tasks.py", ["list"]), ("outstanding/scripts/collect.py", []),
