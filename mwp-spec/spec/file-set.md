@@ -34,7 +34,7 @@ file set is out of date by construction — it should route here instead.
 | `README.md` | ✅ | ❌ | Human-facing: starts with `## About`, then setup. A hub is not published |
 | `brand-identity.md` | ⬦ | ⬦ | Only when the project or hub owns a brand |
 
-**A leaf carries 10. A hub carries 7, plus `brand-identity.md` where a brand exists.**
+**A leaf carries 8 files. A hub carries 5. Neither has a `CLAUDE.md`; either adds `brand-identity.md` where it owns a brand.**
 `NON-NEGOTIABLES.md` added 2026-09-22 — see the MWP Framework DEVLOG for why rules were split
 out of `AGENTS.md`.
 

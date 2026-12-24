@@ -29,6 +29,9 @@ skills/mwp/     10 skills implementing the Model Workspace Protocol (MWP) —
                 a structure for organising a project's files so an AI coding
                 agent loads only the context a given task actually needs.
 
+skills/session/ 3 skills for running a working session across projects: close out,
+                see what is outstanding, and check every repo's git state.
+
 skills/content/ 2 skills for a blog-first content pipeline: one article becomes
                 every platform post, the agent prepares and publishes, the
                 person only approves (and records, if they use video).
@@ -52,6 +55,20 @@ The ten MWP skills:
 | `/audit-mwp` | Audits an existing project's MWP structure and content quality |
 | `/update-mwp` | Updates MWP files when a project's structure changes |
 | `/mwp-health` | Workspace-wide MWP compliance scanner — PASS/WARN/FAIL plus a migration plan |
+
+### The session family
+
+MWP gives each project its files. These skills keep them current at the end of every
+working session. Install all three together; they share scripts (Python 3.9+, git, and
+optionally the GitHub CLI).
+
+| Skill | What it does |
+|---|---|
+| `/closeout` | Writes each touched project's DEVLOG, compresses old entries, updates memory and tasks, checks git, cleans up, and says whether the session is safe to close |
+| `/outstanding` | Lists open work across every project from one `tasks.md` per project, plus open pull requests and follow-ups nobody recorded |
+| `/git-sweep` | Git status, previewed push, or a one-file commit across every repo in your workspace |
+
+They ask before pushing or deleting unless your own workspace rules say otherwise.
 
 ### The content family: Content Creator Kit
 

@@ -37,6 +37,22 @@ into the same skills folder as step 1, with the same rule: children only, skip
 and report any that already exist. `social-connect/scripts/` needs Node 20+ and
 has no dependencies.
 
+### 1c. Install the session skills
+
+Copy each subfolder of `skills/session/` (`closeout/`, `outstanding/`, `git-sweep/`) into the same
+skills folder as step 1, with the same rule: children only, skip and report any that already exist.
+They share scripts, so install all three. If one was skipped, tell the user the other two may not work
+with their existing copy.
+
+They need Python 3.9+ and git 2.22+. The GitHub CLI (`gh`) is optional; without it, pull request checks are
+reported as skipped. On Windows, use `python` where these steps say `python3`.
+
+Ask the user which folder holds their projects, then save it:
+
+```bash
+python3 ~/.claude/skills/outstanding/scripts/workspace.py set "<folder>"
+```
+
 ### 2. Install the spec
 
 Copy the whole `mwp-spec/` folder into:
@@ -57,6 +73,13 @@ Confirm both of the following exist and are readable before reporting success:
 
 If either is missing, re-check steps 1–2 before continuing.
 
+Then run these. Each must finish without an error; a new workspace shows `0 open`:
+
+```bash
+python3 ~/.claude/skills/outstanding/scripts/tasks.py list
+python3 ~/.claude/skills/git-sweep/scripts/sweep.py status
+```
+
 ### 4. Reload
 
 Tell the user to restart or reload their Claude Code session so it picks up
@@ -67,7 +90,8 @@ not be detected until it restarts.
 
 Once installed, `/init-mwp` is the entry point — it asks what the new project
 is for and routes to the right scaffolding skill. `/audit-mwp` and
-`/mwp-health` work against any existing project, MWP or not.
+`/mwp-health` work against any existing project, MWP or not. Say `/closeout` at the end of a
+session and `/outstanding` to see what is left.
 
 ---
 

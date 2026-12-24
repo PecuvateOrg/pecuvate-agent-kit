@@ -81,7 +81,7 @@ declaration and any public-repo relocation. A `AGENTS.md` in the same folder is 
 
 | id | Check | Measured by | Severity |
 |---|---|---|---|
-| `leaf-file-set` | All 10 leaf files present (7 for a hub) | `ls` each name from `spec/file-set.md`. Report **which** are missing, not just that the set is incomplete | FAIL |
+| `leaf-file-set` | All 8 leaf files present (5 for a hub) | `ls` each name from `spec/file-set.md`. Report **which** are missing, not just that the set is incomplete | FAIL |
 | `adapter-casing` | `AGENTS.md` is uppercase on disk | `git ls-files` exact-case match — **not** `ls`, which succeeds on either | FAIL |
 | `agents-canonical` | `AGENTS.md` holds Layer 0 and no `CLAUDE.md` exists beside it | `test ! -e CLAUDE.md` (a `CLAUDE.md` would replace `AGENTS.md` for Claude Code) | FAIL |
 | `no-gemini-adapter` | No `GEMINI.md` (unless the project ships to outside Gemini CLI users) | absence | WARN |
@@ -89,7 +89,6 @@ declaration and any public-repo relocation. A `AGENTS.md` in the same folder is 
 | `no-lowercase-agents` | No lowercase `agents.md` | `git ls-files \| grep -x 'agents.md'` | FAIL |
 | `agent-roles-distinct` | `agent-roles.md` present and distinct from `AGENTS.md` | both tracked, different content | FAIL |
 | `readme-about` | Leaf `README.md` opens with `## About` carrying *What it is*, *What it's for*, *How it works* | `grep -n '^## About' README.md`, then the three `###` headings inside it. See `spec/file-set.md`, *README starts with `## About`* | WARN |
-| `org-tier-not-looser` | No page sets a `tier:` looser than its workspace | compare page frontmatter to workspace tier | FAIL |
 | `hub-file-set` | Hub has no `README.md` / `agent-roles.md` / `skills.md` | absence | WARN |
 | `claude-md-sections` | Canonical Layer 0 has the three parts | Identity line + the plain first-read line, a task → file table, Facts. FAIL also on boilerplate: a Self-Reference paragraph, a generic Token Management list, a skills table, or the "When the user greets you" block | FAIL if no table or no identity; WARN on any boilerplate block |
 | `non-negotiables-sections` | `NON-NEGOTIABLES.md` carries both components | Rules, Naming Conventions. Judge by content, not headings | WARN |

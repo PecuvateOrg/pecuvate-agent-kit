@@ -155,7 +155,7 @@ Two failure modes, and the rules exist to avoid both:
 | Category | Examples |
 |---|---|
 | Destructive or irreversible | Delete files, drop tables, `git reset --hard`, force push |
-| Affects shared systems | Push to a remote, open or close PRs, send email, post to a channel |
+| Affects shared systems, unless the workspace's own rules already allow it | Push to a remote, open or close PRs, send email, post to a channel |
 | Outside the current scope | Modifying anything beyond the project being worked on |
 | First-time approach | A method or tool the user has not seen or approved |
 | Significant architectural change | New dependencies, restructuring, changing the stack |
@@ -188,7 +188,10 @@ blanket permission is the most common way this rule fails.
 
 ### Task-scoped approval mode
 
-At the start of a multi-step task, present the plan and ask which mode applies.
+At the start of a multi-step task, present the plan with every open question in one message. The
+user's yes to the plan is **Blanket**: it covers the steps written in the plan. Deletions, and the
+preview before anything goes live, still need their own yes. Use Per-stage only when the user asks. When a plan is
+already approved, never end a turn to ask whether to do its next step.
 
 **Trigger when:** the task has three or more distinct actions · touches multiple files or systems ·
 mixes categories (local edits + a push + a database change).
@@ -198,6 +201,9 @@ mixes categories (local edits + a push + a database change).
 |---|---|
 | Blanket | Proceed through all steps; stop only on something unexpected |
 | Per-stage | Pause and confirm after each stage |
+
+When something needs the user mid-task, finish every step that does not depend on it, then ask for
+everything outstanding once, as a numbered yes/no list.
 
 **Stop even under blanket approval when:** a file or system outside the plan is affected · an error
 changes what the next step must do · scope has grown beyond what was described.
@@ -228,7 +234,7 @@ never put a secret or private data in the URL.
 | Update the same value in the deployment platform | Proceed | Directly implied by the instruction |
 | Renumber steps 3–8 after inserting a new step 2 | Proceed | Mechanical follow-through |
 | Delete test records from a shared database | Ask | Destructive, shared system |
-| Push to a remote | Ask first time; proceed once established this session | Shared system, pattern can be set |
+| Push to a remote | Follow the workspace's commit rule. If it has none, ask first time; proceed once established this session | Shared system; the owner sets the pattern once |
 | Add a dependency that was not discussed | Ask | Architectural decision |
 | Fix a broken import caused by an approved file move | Proceed | Obvious continuation |
 | Append to a credential file as part of an approved task | **Ask** | Approval of the goal was not approval of this |
