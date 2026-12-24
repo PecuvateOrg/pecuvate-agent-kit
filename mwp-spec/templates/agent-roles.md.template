@@ -1,23 +1,10 @@
-# Agent Roles
-
-This file defines the agents involved in this project. In context engineering, an agent is any autonomous or semi-autonomous process that takes instructions, uses tools, and produces outputs, including Claude itself when operating in a scoped role.
-
-## What Belongs Here
-
-- Agent roles: what each agent is responsible for and what it is not responsible for
-- Capabilities: what tools, APIs, or integrations each agent can use
-- Boundaries: decisions the agent must not make autonomously
-- Inputs and outputs: what each agent receives and returns
-- Inter-agent interactions: how multiple agents hand off work
-
-## Why This Matters
-
-Ambiguous agent scope leads to agents overreaching, duplicating work, or leaving gaps. Defining roles here gives each session a clear contract for what Claude is and is not doing in this project.
+# Agent Roles — [Project Name]
 
 ## Shared Roles
+Fleet-wide roles (deploy-agent, health-auditor, kb-librarian…) are defined in your workspace's fleet registry, if you keep one. Reference them by name; never redefine them here.
 
-Workspace-wide recurring roles (deploy-agent, health-auditor, kb-librarian, etc.) are defined in your workspace's fleet registry, if you keep one. Reference those roles by name — do not redefine them here. Define only roles local to this project inline below.
+## Project Roles
 
----
-
-<!-- Add agents below as they are defined -->
+### [Role name] ([who: Claude, a scheduled job, a partner agent])
+- **Does:** [what this role is responsible for, and the tools it uses]
+- **Does not:** [decisions it must not make alone; what belongs to another role]

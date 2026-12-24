@@ -3,19 +3,19 @@
 ## About
 
 ### What it is
-A public collection of Claude Code skills that Pecuvate built and uses itself, made generic so anyone can use them. The first family is MWP — the Model Workspace Protocol.
+A public collection of AI coding agent skills that Pecuvate built and uses itself, made generic so anyone can use them. The first family is MWP — the Model Workspace Protocol.
 
 ### What it's for
 To share working tools, not theory: skills proven on real projects, without the internal names and paths they were first written against.
 
 ### How it works
-Each family of skills installs into your own Claude Code setup and works standalone. See *Installing* below.
+Each family of skills installs into your own agent's setup (Claude Code, Codex, Gemini CLI, Cursor, Copilot and others) and works standalone. See *Installing* below.
 
-A growing public collection of Pecuvate's Claude Code skills. **MWP is the
+A growing public collection of Pecuvate's AI agent skills. **MWP is the
 first family shipped.**
 
 PecuvateAgentKit exists so skills built and used internally at Pecuvate can be
-shared with anyone running Claude Code, without dragging along the internal
+shared with anyone using an AI coding agent, without dragging along the internal
 paths, company names, and workspace-specific assumptions those skills were
 originally written against. Each family in this repo has been genericized so
 it works standalone in your own environment.
@@ -28,6 +28,9 @@ it works standalone in your own environment.
 skills/mwp/     10 skills implementing the Model Workspace Protocol (MWP) —
                 a structure for organising a project's files so an AI coding
                 agent loads only the context a given task actually needs.
+
+skills/session/ 3 skills for running a working session across projects: close out,
+                see what is outstanding, and check every repo's git state.
 
 skills/content/ 2 skills for a blog-first content pipeline: one article becomes
                 every platform post, the agent prepares and publishes, the
@@ -53,6 +56,20 @@ The ten MWP skills:
 | `/update-mwp` | Updates MWP files when a project's structure changes |
 | `/mwp-health` | Workspace-wide MWP compliance scanner — PASS/WARN/FAIL plus a migration plan |
 
+### The session family
+
+MWP gives each project its files. These skills keep them current at the end of every
+working session. Install all three together; they share scripts (Python 3.9+, git, and
+optionally the GitHub CLI).
+
+| Skill | What it does |
+|---|---|
+| `/closeout` | Writes each touched project's DEVLOG, compresses old entries, updates memory and tasks, checks git, cleans up, and says whether the session is safe to close |
+| `/outstanding` | Lists open work across every project from one `tasks.md` per project, plus open pull requests and follow-ups nobody recorded |
+| `/git-sweep` | Git status, previewed push, or a one-file commit across every repo in your workspace |
+
+They ask before pushing or deleting unless your own workspace rules say otherwise.
+
 ### The content family: Content Creator Kit
 
 A tool for content creators to manage their content **locally, with an AI
@@ -77,16 +94,11 @@ the standard itself.
 ## Installing
 
 1. Clone this repo.
-2. Ask your AI coding agent (Claude Code, or any agent that can follow written
-   instructions and move files) to follow [`INSTALL.md`](./INSTALL.md).
+2. Ask your AI coding agent to follow [`INSTALL.md`](./INSTALL.md).
 
-No manual file copying is required — `INSTALL.md` is written as literal
-step-by-step instructions for an agent to execute on your behalf.
-
-**Not using Claude Code?** You don't need it — see
-["If your agent isn't Claude Code"](./INSTALL.md#if-your-agent-isnt-claude-code)
-in `INSTALL.md` for how any AI coding agent can translate these skills into
-its own native format.
+It works with any agent that can read files and run commands, including Claude Code,
+Codex, Gemini CLI, Cursor and GitHub Copilot. `INSTALL.md` tells the agent where its
+own skills folder is; there is nothing to copy by hand.
 
 ---
 

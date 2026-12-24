@@ -3,6 +3,7 @@
 
 Run: python3 -I tools/lint-instructions.py <file> [<file> ...]
 Exit 1 if any FAIL. WARNs are advisory. Table rows and code blocks are checked for history only.
+Tool-generated blocks between <!-- BEGIN:x --> and <!-- END:x --> (e.g. next dev) are skipped.
 """
 import re
 import sys
@@ -25,9 +26,15 @@ def check(path):
     fails, warns = [], []
     text = open(path, encoding="utf-8").read()
     in_code = False
+    in_gen = False
     shouts = 0
     for n, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
+        if re.match(r"<!-- (BEGIN|END):", line):
+            in_gen = line.startswith("<!-- BEGIN:")
+            continue
+        if in_gen:
+            continue
         if line.startswith("```"):
             in_code = not in_code
             continue

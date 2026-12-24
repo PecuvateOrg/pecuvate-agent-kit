@@ -19,12 +19,15 @@ jobs:
           # original private workspace this content was exported from. A hit
           # here means a future edit reintroduced an internal path or example
           # instead of using the genericized (~/.claude/... or Acme Corp) form.
-          PATTERN='F:[\\/]Projects|C:[\\/]Users[\\/]pecul|Frameworks[\\/]MWP Framework|Empowr'
+          PATTERN='F:[\\/]Projects|C:[\\/]Users[\\/]pecul|Frameworks[\\/]MWP Framework|Empowr|Claude-Session'
           if git grep -nIE "$PATTERN" -- . ':!.github/workflows/verify.yml'; then
             echo "::error::Found a leaked workspace-only reference — see matches above."
             exit 1
           fi
           echo "Clean — no workspace-only references found."
+
+      - name: Session skills install and run in an empty home folder
+        run: python3 tests/test_session.py
 
       - name: Every shipped skill has valid frontmatter
         run: |

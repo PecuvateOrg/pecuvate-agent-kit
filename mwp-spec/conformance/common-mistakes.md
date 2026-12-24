@@ -4,7 +4,7 @@ The seven ways an MWP project degrades in practice, and the fix for each.
 Companion to [checklist.md](./checklist.md): the checklist tests what is
 mechanically verifiable, this names the failures that need judgement.
 
-Promoted 2026-09-05 from a vendored copy in `Freelancer-Workflow/docs/guides/MWP/`.
+Promoted 2026-09-05 from a project's vendored copy.
 The framework had no equivalent, so tombstoning that copy would have destroyed it.
 
 ---
