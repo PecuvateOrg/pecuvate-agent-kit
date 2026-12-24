@@ -70,7 +70,13 @@ Root contains MWP files only. src/ is the fully self-contained Next.js project. 
 
 4. **Present the scaffold.** Show the canonical structure above with the project name filled in. Ask: "Does this structure fit, or do you need any workspaces added or renamed?"
 
-5. **Generate files** using `~/.claude/mwp-spec/templates/`:
+5. **Generate files.** First create the full root set, ready-written, including `NON-NEGOTIABLES.md`, `gotchas.md`, `decisions.md` and `tasks.md`. It never changes a file that exists:
+
+   ```bash
+   python3 ~/.claude/skills/setup-workspace/scripts/scaffold.py project "<project folder>"
+   ```
+
+   Then replace every `[bracketed]` line and add what this project type needs, as below. Keep the starter's rules in `NON-NEGOTIABLES.md` and add to them:
    - **AGENTS.md** -- three-part body from `~/.claude/mwp-spec/templates/AGENTS.md.template`: identity + first-read line, task table, facts; deployment details go in Facts. Layer 0 only — no explanatory prose about what the project does.
      - Deployment section must include: `Platform: Netlify`, `Domain:`, `Branch: main`, `Base directory: src/`
      - If the user provided a domain, populate `Domain:` with that value
@@ -107,7 +113,7 @@ Root contains MWP files only. src/ is the fully self-contained Next.js project. 
 - If invoked from an orchestration skill in your own setup with pre-gathered context (name, description, audience, domain, integrations, workspaces confirmed), skip Step 3 and use that context directly for Steps 4–6.
 - MWP structural principles always take priority.
 - AGENTS.md is Layer 0 — routing and identity only. No explanatory prose about what the project does. That belongs in CONTEXT.md.
-- Root contains AGENTS.md, NON-NEGOTIABLES.md, CONTEXT.md, memory.md, DEVLOG.md, agent-roles.md, skills.md, README.md, planning/, ops/, and src/ -- no application code and no config files at root level.
+- Root contains AGENTS.md, NON-NEGOTIABLES.md, CONTEXT.md, memory.md, DEVLOG.md, agent-roles.md, skills.md, README.md, gotchas.md, decisions.md, tasks.md, planning/, ops/, and src/ -- no application code and no config files at root level.
 - src/ is the Next.js project root -- package.json, next.config.ts, tsconfig.json, .env.example, public/, and app/ all live inside src/.
 - All npm/node commands are run from inside src/, not the root.
 - Netlify base directory must be set to src/ in both the generated AGENTS.md Deployment section and ops/CONTEXT.md.

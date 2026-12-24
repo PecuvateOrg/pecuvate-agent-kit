@@ -72,6 +72,16 @@ Before any `git init`. It must list:
 **Never open a credential file to check what it holds.** Its presence is enough.
 If your workspace has its own agent-security conventions doc, follow it for credential handling.
 
+### 3b. Create the hub's files
+
+```bash
+python3 ~/.claude/skills/setup-workspace/scripts/scaffold.py hub "<hub folder>"
+```
+
+This writes `AGENTS.md`, `NON-NEGOTIABLES.md`, `CONTEXT.md`, `DEVLOG.md`, `memory.md`, `gotchas.md`,
+`decisions.md` and `tasks.md`, and never changes a file that exists. Add one routing row per child to
+`AGENTS.md` and `CONTEXT.md`, and replace every `[bracketed]` line.
+
 ### 4. Initialise and verify
 
 `git init`, then **inspect what is staged before the first commit**. If any

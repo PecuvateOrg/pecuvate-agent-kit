@@ -50,7 +50,13 @@ Root contains MWP files only. Content models in schema/, Sanity studio config in
 
 4. **Present the scaffold.** Show the canonical structure above. Ask: "Does this structure fit, or do you need any workspaces adjusted?"
 
-5. **Generate files** using `~/.claude/mwp-spec/templates/`:
+5. **Generate files.** First create the full root set, ready-written, including `NON-NEGOTIABLES.md`, `gotchas.md`, `decisions.md` and `tasks.md`. It never changes a file that exists:
+
+   ```bash
+   python3 ~/.claude/skills/setup-workspace/scripts/scaffold.py project "<project folder>"
+   ```
+
+   Then replace every `[bracketed]` line and add what this project type needs, as below. Keep the starter's rules in `NON-NEGOTIABLES.md` and add to them:
    - **AGENTS.md** — three-part body from `~/.claude/mwp-spec/templates/AGENTS.md.template`: identity + first-read line, task table, facts. Naming conventions and file-placement rules go in NON-NEGOTIABLES.md
    - **CONTEXT.md** — what the CMS manages, workspace map, paired frontend (if any), known quirks
    - **DEVLOG.md** — single entry dated today: "Project scaffolded via /init-mwp-cms"
@@ -74,7 +80,7 @@ Root contains MWP files only. Content models in schema/, Sanity studio config in
 ## Rules
 - If invoked from an orchestration skill in your own setup with pre-gathered context (content types, frontend pairing, access requirements, workspaces confirmed), skip Step 3 and use that context directly for Steps 4–5.
 - MWP structural principles always take priority.
-- Root contains only AGENTS.md, NON-NEGOTIABLES.md, CONTEXT.md, DEVLOG.md, agent-roles.md, skills.md, memory.md, and README.md.
+- Root contains only AGENTS.md, NON-NEGOTIABLES.md, CONTEXT.md, DEVLOG.md, agent-roles.md, skills.md, memory.md, README.md, gotchas.md, decisions.md, and tasks.md.
 - Generated AGENTS.md has the three parts (identity + first-read line, task table, facts). No CLAUDE.md or GEMINI.md is created.
 - Generated agent-roles.md must use the role-registry template.
 - If paired with a frontend, note the relationship in Cross-Workspace Flows in AGENTS.md.

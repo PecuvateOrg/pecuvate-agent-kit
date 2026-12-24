@@ -74,6 +74,38 @@ class Session(unittest.TestCase):
                     missing.append(f"{doc.relative_to(self.skills)}: {ref}")
         self.assertEqual(missing, [])
 
+    def test_setup_gives_a_complete_workspace_and_keeps_existing_files(self):
+        self.use_workspace()
+        scaffold = "setup-workspace/scripts/scaffold.py"
+        site = self.repo("Group/Site One", remote=False)
+        (site / "README.md").write_text("mine")
+        self.assertIn("would create", self.py(scaffold, "project", site, "--dry-run"))
+        self.assertFalse((site / "AGENTS.md").exists())
+        self.py(scaffold, "workspace", self.ws)
+        self.assertIn("kept", self.py(scaffold, "project", site))
+        self.py(scaffold, "hub", self.ws / "Group")
+        shared = {"AGENTS.md", "NON-NEGOTIABLES.md", "CONTEXT.md", "gotchas.md", "decisions.md", "tasks.md",
+                  "memory.md", "DEVLOG.md"}
+        leaf = shared | {"README.md", "agent-roles.md", "skills.md"}
+        for folder, expected in ((self.ws, shared), (self.ws / "Group", shared), (site, leaf)):
+            self.assertEqual({f.name for f in folder.glob("*.md")}, expected)
+            for f in folder.glob("*.md"):
+                self.assertNotIn("{{", f.read_text(encoding="utf-8"), f)
+        self.assertEqual((site / "README.md").read_text(), "mine")
+        self.assertIn("`../../NON-NEGOTIABLES.md`", (site / "NON-NEGOTIABLES.md").read_text(encoding="utf-8"))
+        self.py("outstanding/scripts/tasks.py", "add", "Group/Site One", "--who", "agent", "--text", "x")
+        self.assertIn("-- 1 open", self.py("outstanding/scripts/tasks.py", "list"))
+        self.py("closeout/scripts/devlog-compress.py", site / "DEVLOG.md")
+        # A public repo: nothing internal lands in it.
+        public = self.repo("public", remote=False)
+        self.py(scaffold, "project", public, "--private-docs", self.ws / "docs" / "public")
+        self.assertFalse((public / "DEVLOG.md").exists())
+        self.assertTrue((self.ws / "docs" / "public" / "tasks.md").exists())
+        # Skills named in the workspace's routing are really installed.
+        named = set(re.findall(r"`/([a-z-]+)`", (self.ws / "AGENTS.md").read_text(encoding="utf-8")))
+        self.assertGreater(len(named), 5)
+        self.assertEqual({n for n in named if not (self.skills / n / "SKILL.md").exists()}, set())
+
     def test_install_for_another_agent(self):
         shutil.rmtree(self.home / ".claude")
         self.install("~/.agents", "--workspace", self.ws)

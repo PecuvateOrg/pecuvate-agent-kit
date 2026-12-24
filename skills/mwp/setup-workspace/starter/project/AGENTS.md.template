@@ -1,0 +1,19 @@
+# {{NAME}}
+
+[One line: what this project is.]
+
+Read `NON-NEGOTIABLES.md` before doing anything; read `memory.md` at session start.
+
+## Where things go
+
+| Task | Read |
+|---|---|
+| What is in this project | `CONTEXT.md` |
+| Before changing something that has caused trouble before | `gotchas.md` |
+| A settled choice | `decisions.md` |
+| Open work | `tasks.md` |
+| End of session: "close out", "wrap up" | the `/closeout` skill |
+
+## Facts
+
+- Deploy: [platform; does a push to main deploy?]

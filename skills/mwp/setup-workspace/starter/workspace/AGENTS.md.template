@@ -1,0 +1,22 @@
+# {{NAME}} — workspace routing
+
+Routing only. Find the task, then read its "Read first" files in order.
+
+| Task | Go to | Read first |
+|---|---|---|
+| **Before any work here** | `.` | `NON-NEGOTIABLES.md` |
+| Before working in a project | the project's folder | its `AGENTS.md`, then its `NON-NEGOTIABLES.md` |
+| Find a project, or see what each one is | `.` | `CONTEXT.md` |
+| Before changing shared files, or when something keeps failing | `.` | `gotchas.md` |
+| A settled choice, or how the owner likes to work | `.` | `decisions.md` |
+| Open work across every project: "what's outstanding?" | `/outstanding` | its `SKILL.md` |
+| Git status or push across several projects | `/git-sweep` | its `SKILL.md` |
+| Set up a new project | `/init-mwp` | its `SKILL.md` |
+| Review changes before merging | `/review-pr`, `/review-security` | its `SKILL.md` |
+| Turn a repeated process into a skill | `/new-skill` | its `SKILL.md` |
+| End of session: "close out", "wrap up" | `/closeout` | its `SKILL.md` |
+
+## Projects
+
+| Project | Go to | Read first |
+|---|---|---|

@@ -1,0 +1,16 @@
+# {{NAME}} — Non-Negotiables
+
+{{WORKSPACE_RULES}}
+
+## Rules
+
+- Never commit a password, key or token, and never print one. If this project needs any, `CONTEXT.md` says where they are kept.
+- Commit by naming files. Never `git add -A`, and never force-push to the main branch.
+- Before saying a change is done, run the project's checks and look at the result.
+- Before deleting or overwriting something you did not create, look at it and ask.
+- When you learn a trap, add it to `gotchas.md`. When a choice is settled, add it to `decisions.md`.
+
+## Naming conventions
+
+- Folders and new files: lowercase words joined by hyphens, unless the project already does something else.
+- Dated documents: `YYYY-MM-DD-topic.md`.

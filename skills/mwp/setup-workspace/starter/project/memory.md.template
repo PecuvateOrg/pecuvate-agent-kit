@@ -1,0 +1,9 @@
+# Memory — {{NAME}}
+
+The hand-over between sessions. Rewrite it in place and keep it under 1,000 words. History goes in `DEVLOG.md`, lessons in `gotchas.md`, open work in `tasks.md`.
+
+## Current state
+
+- MWP files added on {{DATE}}.
+
+## Next

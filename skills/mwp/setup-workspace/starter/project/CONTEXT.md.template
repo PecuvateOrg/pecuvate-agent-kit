@@ -1,0 +1,13 @@
+# {{NAME}} — what is here
+
+[One paragraph: what the project does and who it is for.]
+
+| Folder | What it holds |
+|---|---|
+
+## Outside services
+
+Where each one's credentials are kept, never the credentials.
+
+| Service | Used for | Credentials kept in |
+|---|---|---|

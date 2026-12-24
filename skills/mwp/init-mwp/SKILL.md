@@ -27,6 +27,8 @@ Route to the correct MWP initialisation skill based on project type.
    - CMS / content backend → /init-mwp-cms
    - Content creator → /init-mwp-content
    - Skill / tool → /init-mwp-tool
+   - A folder that groups several projects → /init-mwp-hub
+   - The main folder that holds all the user's projects, or an existing project that only needs the files → /setup-workspace
 
 ## Rules
 - Do not generate any files in this skill — that is the type skill's job.
