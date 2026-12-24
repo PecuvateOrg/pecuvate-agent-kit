@@ -33,7 +33,7 @@ Ask the user which folder holds their projects. Then, from this repo's folder:
 python3 install.py --to <folder from step 1> --workspace "<their projects folder>"
 ```
 
-This installs the MWP, session and content skills, and the spec. To leave out the
+This installs the MWP, session, workflow and content skills, and the spec. To leave out the
 content skills, add `--skip content`.
 
 It never overwrites. If it prints `SKIPPED`, tell the user which skills were
@@ -51,13 +51,23 @@ python3 <folder>/skills/git-sweep/scripts/sweep.py status
 
 Confirm `<folder>/mwp-spec/spec/CONTEXT.md` exists.
 
-### 4. Reload
+### 4. Offer to set up the workspace
 
-Tell the user to restart their agent so it picks up the new skills.
+Installing adds skills. It does not change the user's projects, so tell them that, and offer the next step now:
+"Shall I set up your main folder and projects? I'll show you the plan first, and I won't change any existing
+file."
+
+If they say yes, read `<folder>/skills/setup-workspace/SKILL.md` and follow it. This is what gives them the
+routing, non-negotiables, gotchas, decisions, tasks and memory files.
+
+### 5. Reload
+
+Tell the user to restart their agent so it picks up the new skills. If they said no to step 4, tell them to say
+"set up my workspace" when they are ready.
 
 ---
 
-Once installed, `/init-mwp` is the entry point — it asks what the new project
+After that, `/init-mwp` sets up each new project: it asks what the project
 is for and routes to the right scaffolding skill. `/audit-mwp` and
 `/mwp-health` work against any existing project, MWP or not. Say `/closeout` at the end of a
 session and `/outstanding` to see what is left.
@@ -80,4 +90,4 @@ and follow it.
 
 Pull this repo, then run the same install command with `--replace`. Your previous
 copies are kept in `<folder>/mwp-kit-backup/`, and your `known-exceptions.md` is
-carried over.
+carried over. Then do step 4 if the main folder has no `NON-NEGOTIABLES.md` yet.

@@ -1,0 +1,42 @@
+# {{NAME}} — Non-Negotiables
+
+Rules for every agent, in every project in this folder. A project may add stricter rules, never looser ones.
+
+## Before acting
+
+- Before working in a project, read its `AGENTS.md` and `NON-NEGOTIABLES.md`.
+- Before handing the owner a step ("you'll need to…"), check whether you can do it. If you can, do it.
+- Before asking the owner where something is or how it works, look in the routing table, the project's files and `decisions.md`.
+- Before building something new, check whether another project here already has it.
+- Before a change with several steps, show the plan and ask every open question once. After a yes, carry it through without stopping to ask about each step.
+- Before stopping a process, find its id or port. Never stop processes by name pattern.
+
+## Secrets
+
+- Never commit a password, key or token, and never print one.
+- Never ask for a secret in chat. Tell the owner where to put it.
+- When a task needs a credential, ask for it by name. Never open files looking for one.
+
+## Git
+
+- When this session did not make a change, leave it alone and report it.
+- Before the first commit or push of a change, show the owner what changed and ask once, unless `decisions.md` records a standing approval that covers it.
+- Commit by naming files. Never `git add -A`: another session's work may be in the same folder.
+- Before a push, stop and ask if the branch is unexpected, a check fails, or it makes something public.
+- Never force-push to the main branch.
+
+## Before deleting or overwriting
+
+- Look at what is there first. Ask before deleting anything you did not create.
+- Before a bulk change to live data, take a copy and test on one item.
+
+## Checking your work
+
+- Say "done" only after running it and seeing the result. State what you did not test.
+- When a check finds nothing, confirm it can find something. A skipped check is reported as skipped.
+
+## Records
+
+- Write what you learn to these files, never to an agent's private memory, so every agent sees it: traps in `gotchas.md`, settled choices in `decisions.md`, open work in `tasks.md`, history in `DEVLOG.md`, the hand-over in `memory.md`. Use the project's own file when it concerns one project.
+- Each fact has one home. Link to it elsewhere; never copy it.
+- When you create a project, add it to `AGENTS.md` and `CONTEXT.md` here before the session ends.

@@ -1,0 +1,11 @@
+# Decisions
+
+Settled choices that apply across projects, newest first. One line each: date, the decision, who made it, why. To change one, add a newer line that says which it replaces. Never record something as the owner's decision unless they said it.
+
+## How the owner likes to work
+
+Record preferences here when the owner states them, for example what may be pushed without asking.
+
+## Decisions
+
+- {{DATE}} — This workspace follows MWP: `AGENTS.md` routes, `NON-NEGOTIABLES.md` holds the rules, and each project carries its own set.

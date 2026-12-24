@@ -1,0 +1,23 @@
+# Gotchas
+
+Traps that cost time once. Read the section for your area before working there. Add one line per trap: `Before <action>, <what to do> — <the error or symptom>.`
+
+## Checking work
+
+- Before trusting a new check, make it fail on purpose once. A green result proves only what it looked at.
+- Before calling a deploy finished, open the live page or run the live function. Deployed is not the same as working.
+- Before reporting "none found", confirm the search covered everything. A tool can skip hidden or ignored folders without saying so.
+- Before counting results, check for a page limit. Many tools stop at 100, 500 or 1,000 rows silently.
+
+## Git
+
+- Before trusting a clean `git status` at the top folder, run `/git-sweep`. Projects that are their own repos do not show up there.
+- Before a long piece of work in a project another session may be using, make a `git worktree`. Two sessions on one checkout move each other's branch.
+- After a failed commit, check `git log -1` before using `--amend`. It would rewrite the previous commit.
+
+## Files
+
+- Before a scripted edit, confirm the text matches exactly once, then read the result. Half-applied edits are easy to miss.
+- Put quotes around every path. Folder names contain spaces.
+
+## Learned here

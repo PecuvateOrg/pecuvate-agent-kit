@@ -25,12 +25,15 @@ it works standalone in your own environment.
 ## What's in this repo
 
 ```
-skills/mwp/     10 skills implementing the Model Workspace Protocol (MWP) —
+skills/mwp/     11 skills implementing the Model Workspace Protocol (MWP) —
                 a structure for organising a project's files so an AI coding
                 agent loads only the context a given task actually needs.
 
 skills/session/ 3 skills for running a working session across projects: close out,
                 see what is outstanding, and check every repo's git state.
+
+skills/workflow/ 5 skills for everyday work: review a change, check its security,
+                simplify it, find a tool's built-in command, and write a new skill.
 
 skills/content/ 2 skills for a blog-first content pipeline: one article becomes
                 every platform post, the agent prepares and publishes, the
@@ -41,10 +44,11 @@ mwp-spec/       The standard those skills implement: the normative spec,
                 file templates the scaffolding skills generate from.
 ```
 
-The ten MWP skills:
+The MWP skills:
 
 | Skill | What it does |
 |---|---|
+| `/setup-workspace` | **Start here.** Puts ready-written routing, non-negotiables, gotchas, decisions, tasks, memory and DEVLOG files in your main folder and each project, without changing anything that exists |
 | `/init-mwp` | Routes a new project to the right type-specific init skill |
 | `/init-mwp-developer` | Scaffolds a web app / developer project (Next.js, TypeScript, Netlify) |
 | `/init-mwp-automation` | Scaffolds an automation / workflow / integration project |
@@ -69,6 +73,16 @@ optionally the GitHub CLI).
 | `/git-sweep` | Git status, previewed push, or a one-file commit across every repo in your workspace |
 
 They ask before pushing or deleting unless your own workspace rules say otherwise.
+
+### The workflow family
+
+| Skill | What it does |
+|---|---|
+| `/review-pr` | Reviews a pull request or branch for bugs and missed cases |
+| `/review-security` | Checks a change for exposed secrets, missing access checks and injection |
+| `/simplify` | Finds duplication and over-engineering in changed code, and fixes what you agree to |
+| `/check-cli` | Looks for a tool's built-in command before building one by hand |
+| `/new-skill` | Turns a process worth repeating into a skill |
 
 ### The content family: Content Creator Kit
 

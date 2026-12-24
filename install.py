@@ -9,7 +9,7 @@ installed copy is rewritten to the folder you chose. Anything already there is s
 
     --replace          update: move existing copies to <to>/mwp-kit-backup/<time>/ first. Your
                        known-exceptions.md is carried over.
-    --skip content     leave out a family (content, session)
+    --skip content     leave out a family (content, session, workflow)
 """
 import argparse
 import shutil
@@ -40,7 +40,7 @@ def main():
     ap.add_argument("--to", required=True)
     ap.add_argument("--workspace")
     ap.add_argument("--replace", action="store_true")
-    ap.add_argument("--skip", action="append", default=[], choices=["content", "session"])
+    ap.add_argument("--skip", action="append", default=[], choices=["content", "session", "workflow"])
     a = ap.parse_args()
     if a.workspace and not Path(a.workspace).expanduser().is_dir():
         sys.exit(f"no such folder: {a.workspace}")
@@ -50,7 +50,7 @@ def main():
     if " " in shown:
         sys.exit(f"choose a folder without spaces: {shown}")
 
-    items = [(s, to / "skills" / s.name) for family in ("mwp", "session", "content") if family not in a.skip
+    items = [(s, to / "skills" / s.name) for family in ("mwp", "session", "workflow", "content") if family not in a.skip
              for s in sorted((KIT / "skills" / family).iterdir()) if s.is_dir()]
     items.append((KIT / "mwp-spec", to / "mwp-spec"))
     backup = to / "mwp-kit-backup" / time.strftime("%Y%m%dT%H%M%S")

@@ -3,6 +3,7 @@
 
     workspace.py set <folder>    # save it (once, at install)
     workspace.py show            # print it, and where the setting came from
+    workspace.py path            # print only the folder
 
 Order: --root on the calling script, then $MWP_WORKSPACE_ROOT, then the saved file
 `mwp-workspace-root` in the agent folder the skills are installed in (~/.claude or ~/.agents).
@@ -74,8 +75,10 @@ def main():
     elif sys.argv[1:] == ["show"]:
         path, source = find()
         print(f"{path}  (from {source})")
+    elif sys.argv[1:] == ["path"]:
+        print(root())
     else:
-        sys.exit("usage: workspace.py set <folder> | show")
+        sys.exit("usage: workspace.py set <folder> | show | path")
 
 
 if __name__ == "__main__":

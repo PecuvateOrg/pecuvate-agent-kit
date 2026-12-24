@@ -1,0 +1,9 @@
+# Skills — {{NAME}}
+
+Installed for every project. List any others this project uses, and when.
+
+| Skill | When |
+|---|---|
+| `/outstanding` | "What's left to do?" |
+| `/review-pr` | Before merging a change |
+| `/closeout` | End of session |
