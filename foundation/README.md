@@ -19,4 +19,10 @@ A CNS (Central Nervous System): one folder that tells any AI agent what is here,
 
 Each project gets its own folder with its own `CONTEXT.md`. Everything works from these files alone.
 
-Built on the Model Workspace Protocol (MWP) by Pecuvate. Free to use, change and share (MIT licence). Folders added for a particular kind of work are listed in `AGENTS.md`.
+Works with any AI agent that can open a folder and change the files in it.
+
+## Credit
+
+The method underneath is the Model Workspace Protocol (MWP), also called the Interpretable Context Methodology (ICM), created by Jake Van Clief and David McDermott: the [paper](https://arxiv.org/abs/2603.16021) and [their project](https://github.com/RinDig/Interpretable-Context-Methodology). Pecuvate built this folder and its routines on top of it. This is Pecuvate's own version, so any mistakes in it are ours, not theirs.
+
+Free to use, change and share (MIT licence). Folders added for a particular kind of work are listed in `AGENTS.md`.

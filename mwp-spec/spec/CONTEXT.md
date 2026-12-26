@@ -1,7 +1,8 @@
 # The MWP Standard — Index
 
-**This directory is the only normative source for the Model Workspace Protocol.**
-Nothing outside `spec/` defines the standard. A guide, skill, template or project
+**This directory is the only normative source for Pecuvate's edition of the Model Workspace Protocol.**
+MWP was created by Jake Van Clief and David McDermott ([paper](https://arxiv.org/abs/2603.16021), [project](https://github.com/RinDig/Interpretable-Context-Methodology)); this edition
+adapts it, and the changes are ours. Within it, nothing outside `spec/` defines the standard. A guide, skill, template or project
 file that states a rule is either citing this directory or is out of date.
 
 MWP is also published academically as **ICM** (Interpretable Context Methodology).

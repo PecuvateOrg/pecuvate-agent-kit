@@ -14,13 +14,16 @@ It is a set of ordinary text files. Your AI reads them at the start, follows the
 ## Get it
 
 1. **[Download My-CNS.zip](https://github.com/PecuvateOrg/pecuvate-agent-kit/raw/main/My-CNS.zip)** and unzip it somewhere you will keep it, such as Documents.
-2. Open the Claude desktop app and choose **Cowork** in the message box. If you don't see it, carry on to the next step.
-3. Give it the folder to work in: the one with `START-HERE` directly inside it. (Unzipping on Windows can put a folder inside a folder; choose the inner one.)
-4. Type: **Read AGENTS.md in this folder, then set me up.**
+2. Open your AI app and give it the folder to work in: the one with `START-HERE` directly inside it. Look for "Open folder" or "Add folder". (Unzipping on Windows can put a folder inside a folder; choose the inner one.)
+3. Type: **Read AGENTS.md in this folder, then set me up.**
 
 The same steps, and what to do after the first day, are in `START-HERE.txt` inside the folder.
 
-You need an AI app that can open a folder on your computer and change the files in it, such as the Claude desktop app with a paid plan. An ordinary chat window can't do that.
+## Which AI does it work with?
+
+Any AI app that can open a folder on your computer and change the files in it, whoever makes it. For example: the ChatGPT desktop app, the Claude desktop app, or VS Code with GitHub Copilot. Some need a paid plan. An ordinary chat window can't do it.
+
+The folder is plain text and belongs to you, so you can open it in a different app later and carry on.
 
 ## What you can say to it
 
@@ -42,7 +45,7 @@ The files stay on your computer. What your AI reads from them goes to the AI com
 
 ## How far it has been tested
 
-This is new. We tested set-up, everyday use and closing out with Claude agents and invented people. We have not yet tested it inside the Claude desktop app, on Mac or Windows, or with other AI apps. If something doesn't work, please [tell us](https://github.com/PecuvateOrg/pecuvate-agent-kit/issues).
+This is new. We tested set-up, everyday use and closing out with Anthropic's Claude and OpenAI's Codex, using invented people. We have not yet tested it inside the desktop apps, on Mac or Windows, or with other AI. If something doesn't work, please [tell us](https://github.com/PecuvateOrg/pecuvate-agent-kit/issues).
 
 ---
 
@@ -110,9 +113,14 @@ One long-form piece becomes every platform post. You write and approve; the agen
 
 </details>
 
-## The method behind it
+## Credit: the method behind it
 
-Everything here follows the Model Workspace Protocol (MWP): each file has one job, and the agent loads only what a task needs. The standard is in [`mwp-spec/`](./mwp-spec/CONTEXT.md).
+This is built on the **Model Workspace Protocol (MWP)**, also called the **Interpretable Context Methodology (ICM)**, created by **Jake Van Clief and David McDermott**. Their idea is that ordinary folders and text files can tell an AI what to do and when, with no complicated software in between.
+
+- Read their paper: [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021)
+- See their project: [RinDig/Interpretable-Context-Methodology](https://github.com/RinDig/Interpretable-Context-Methodology)
+
+Pecuvate added the ready-made folder, its routines and the extra skills. [`mwp-spec/`](./mwp-spec/CONTEXT.md) is our own edition of the method, so any mistakes in it are ours, not theirs. Licences: [third-party notices](./THIRD-PARTY-NOTICES.md).
 
 ## Contributing
 

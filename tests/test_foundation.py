@@ -20,6 +20,14 @@ class Foundation(unittest.TestCase):
         self.assertEqual(packed, {f"My CNS/{k}": v for k, v in FILES.items()})
         self.assertIn("My CNS/START-HERE.txt", packed)
 
+    def test_the_method_is_credited(self):
+        for text in (FILES["README.md"], (KIT / "README.md").read_text(encoding="utf-8")):
+            self.assertIn("Jake Van Clief and David McDermott", text.replace("**", ""))
+        self.assertIn("Model Workspace Protocol Contributors", (KIT / "THIRD-PARTY-NOTICES.md").read_text(encoding="utf-8"))
+
+    def test_the_foundation_names_no_ai_company_as_required(self):
+        self.assertEqual([f for f, t in FILES.items() if f != "START-HERE.txt" and re.search(r"claude|chatgpt|codex", t, re.I)], [])
+
     def test_text_files_only(self):
         self.assertEqual([f for f in FILES if not f.endswith(".md")], ["START-HERE.txt"])
 

@@ -7,9 +7,10 @@ don't start from nothing each time.
 
 WHAT YOU NEED
 
-- The Claude desktop app on a Mac or Windows computer, with a paid plan.
-  (Another AI app is fine if it can open a folder on your computer and
-  change the files in it. An ordinary chat window can't.)
+- An AI app that can open a folder on your computer and change the files in
+  it. It does not matter whose. For example: the ChatGPT desktop app, the
+  Claude desktop app, or VS Code with GitHub Copilot. Some need a paid
+  plan. An ordinary chat window can't do it.
 - This folder, unzipped, somewhere you will keep it, such as Documents.
 
 There is nothing else to install.
@@ -17,16 +18,18 @@ There is nothing else to install.
 
 THE FIRST TIME
 
-1. Open the Claude desktop app and choose "Cowork" in the message box.
-   If you don't see it, carry on to the next step.
+1. Open your AI app.
 
 2. Give it this folder to work in: the one that has this START-HERE file
-   directly inside it. If you can't see how, ask Claude:
+   directly inside it. Look for "Open folder" or "Add folder". (In Claude,
+   choose "Cowork" first if you see it.) If you can't find it, ask the app:
    "How do I give you a folder to work in?"
 
 3. Type this and send it:
 
        Read AGENTS.md in this folder, then set me up.
+
+   If it asks whether it may change files in this folder, say yes.
 
 4. Answer its questions in your own words. Say "skip" to any you like, and
    stop whenever you want. It carries on from there next time.
@@ -58,5 +61,7 @@ GOOD TO KNOW
 - Never put passwords or bank logins in here.
 - If you keep the folder in iCloud, OneDrive, Google Drive or Dropbox, you
   also have a backup.
+- You can change to a different AI app later. Open the same folder in it and
+  it picks up where you left off.
 - If it does something odd, tell it: "That's wrong, because... Remember
   that for next time."
