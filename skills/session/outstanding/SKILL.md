@@ -3,6 +3,9 @@ name: outstanding
 description: "List everything still open across the workspace from each project's tasks.md, with a check for tasks whose linked pull request is already merged or closed, open pull requests, and follow-ups from recent sessions that were never recorded. Use when the user says /outstanding, \"what's outstanding?\", \"what's left to do (on <project>)?\", \"what's pending?\", \"what did we leave for next session?\", or \"what's on my plate?\". Also use to add or close a task."
 ---
 
+If the folder you are in has its own `skills/outstanding/SKILL.md`, follow that one instead and stop reading here: it was set
+up to work without these scripts.
+
 Open work lives in one `tasks.md` per project. `tasks.py` reads and writes it. `owner` means the
 person; `agent` means the AI agent.
 

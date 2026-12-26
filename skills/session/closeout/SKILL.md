@@ -3,6 +3,9 @@ name: closeout
 description: End-of-session routine. Records what happened in each touched project's DEVLOG, compresses old entries, updates memory and tasks, checks git, stops leftover dev servers, cleans up temporary files, and prints a short summary saying whether the session is safe to close. Use when the user says /closeout, "let's close out", "wrap up", "end of session" or "session done".
 ---
 
+If the folder you are in has its own `skills/closeout/SKILL.md`, follow that one instead and stop reading here: it was set
+up to work without these scripts.
+
 Needs the `outstanding` and `git-sweep` skills installed beside it. Where `python3` is missing (usual on
 Windows), use `python`. File roles and size budgets: `~/.claude/mwp-spec/spec/session-memory.md`.
 

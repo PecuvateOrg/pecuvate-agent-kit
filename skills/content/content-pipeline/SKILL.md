@@ -15,7 +15,7 @@ Reference guide: `GUIDE.md` (same folder). Publishing uses the `social-connect` 
 ## Setup (once)
 
 1. **Intake** — ask, one group at a time (GUIDE.md § 2): source channel, lead vs derived platforms, which account leads (person or brand), cadence, video yes/no, backlog of existing writing.
-2. **Scaffold** the stage folders and brand files (GUIDE.md § 3). If the project is not yet MWP-structured, run `/init-mwp-content` first.
+2. **Scaffold** the stage folders and brand files (GUIDE.md § 3). If the project is not yet MWP-structured, run `/init-mwp-content` first if it is installed; otherwise create the folders directly.
 3. **Fill the brand files with the user** from their existing writing and profiles (GUIDE.md § 4). Read 2–3 of their published pieces before proposing anything.
 4. **Write the setup decision record** (`planning/decisions/YYYY-MM-DD-content-pipeline.md`) from the intake answers.
 5. **Connect platforms** with `/social-connect`.

@@ -1,54 +1,65 @@
-# PecuvateAgentKit
+# Pecuvate CNS
 
 ## About
 
 ### What it is
-A public collection of AI coding agent skills that Pecuvate built and uses itself, made generic so anyone can use them. The first family is MWP — the Model Workspace Protocol.
+A folder that gives your AI a memory and a way of working. CNS stands for Central Nervous System: one place that tells an AI agent what you are doing, how you like things done, and what is left to do.
 
 ### What it's for
-To share working tools, not theory: skills proven on real projects, without the internal names and paths they were first written against.
+Anyone who uses an AI agent and is tired of explaining everything again each time. You don't need a business, a technical background or any coding.
 
 ### How it works
-Each family of skills installs into your own agent's setup (Claude Code, Codex, Gemini CLI, Cursor, Copilot and others) and works standalone. See *Installing* below.
+It is a set of ordinary text files. Your AI reads them at the start, follows the routines in them, and writes down where you got to at the end. There is nothing to install.
 
-A growing public collection of Pecuvate's AI agent skills. **MWP is the
-first family shipped.**
+## Get it
 
-PecuvateAgentKit exists so skills built and used internally at Pecuvate can be
-shared with anyone using an AI coding agent, without dragging along the internal
-paths, company names, and workspace-specific assumptions those skills were
-originally written against. Each family in this repo has been genericized so
-it works standalone in your own environment.
+1. **[Download My-CNS.zip](https://github.com/PecuvateOrg/pecuvate-agent-kit/raw/main/My-CNS.zip)** and unzip it somewhere you will keep it, such as Documents.
+2. Open `START-HERE.md` inside it. It tells you which app to use, what to click and what to type.
+
+You need an AI app that can open a folder on your computer and change the files in it, such as the Claude desktop app with a paid plan. An ordinary chat window can't do that.
+
+## What you can say to it
+
+| When you want to | Say |
+|---|---|
+| Set it up | "Read AGENTS.md in this folder, then set me up." |
+| Have it remember something | "Remember that…" |
+| Start something new | "Add a project for…" |
+| See what is left to do | "What's outstanding?" |
+| Make something a routine | "Make this a routine." |
+| Finish for the day | "Close out" |
+
+You can look through every file in [`foundation/`](./foundation/) before you download it.
+
+## Is it private?
+
+The files stay on your computer. What your AI reads from them goes to the AI company you use, as in any chat. The routines tell your AI never to store passwords, PINs or bank logins.
+
+## How far it has been tested
+
+This is new. We tested set-up, everyday use and closing out with Claude agents and invented people. We have not yet tested it on every computer or with other AI apps. If something doesn't work, please [tell us](https://github.com/PecuvateOrg/pecuvate-agent-kit/issues).
 
 ---
 
-## What's in this repo
+## Optional extras
 
-```
-skills/mwp/     11 skills implementing the Model Workspace Protocol (MWP) —
-                a structure for organising a project's files so an AI coding
-                agent loads only the context a given task actually needs.
+The folder above is complete by itself. These are extra skills for two kinds of work. A skill is a written routine your AI follows when you ask for it.
 
-skills/session/ 3 skills for running a working session across projects: close out,
-                see what is outstanding, and check every repo's git state.
+| Set | For | Needs |
+|---|---|---|
+| **Developer** | people building software across several projects | Python 3.9+, git, a coding agent |
+| **Content** | people publishing articles and social posts | Python 3.9+ to install, Node 20+ to post |
 
-skills/workflow/ 5 skills for everyday work: review a change, check its security,
-                simplify it, find a tool's built-in command, and write a new skill.
+To add a set, clone this repo and ask your AI coding agent to follow [`INSTALL.md`](./INSTALL.md). It works with any agent that can read files and run commands, including Claude Code, Codex, Gemini CLI, Cursor and GitHub Copilot.
 
-skills/content/ 2 skills for a blog-first content pipeline: one article becomes
-                every platform post, the agent prepares and publishes, the
-                person only approves (and records, if they use video).
+<details>
+<summary><b>What is in the developer set</b> (19 skills)</summary>
 
-mwp-spec/       The standard those skills implement: the normative spec,
-                the conformance checklist an audit runs against, and the
-                file templates the scaffolding skills generate from.
-```
-
-The MWP skills:
+**Project structure**
 
 | Skill | What it does |
 |---|---|
-| `/setup-workspace` | **Start here.** Puts ready-written routing, non-negotiables, gotchas, decisions, tasks, memory and DEVLOG files in your main folder and each project, without changing anything that exists |
+| `/setup-workspace` | Puts ready-written routing, non-negotiables, gotchas, decisions, tasks, memory and DEVLOG files in your main folder and each project, without changing anything that exists |
 | `/init-mwp` | Routes a new project to the right type-specific init skill |
 | `/init-mwp-developer` | Scaffolds a web app / developer project (Next.js, TypeScript, Netlify) |
 | `/init-mwp-automation` | Scaffolds an automation / workflow / integration project |
@@ -60,11 +71,7 @@ The MWP skills:
 | `/update-mwp` | Updates MWP files when a project's structure changes |
 | `/mwp-health` | Workspace-wide MWP compliance scanner — PASS/WARN/FAIL plus a migration plan |
 
-### The session family
-
-MWP gives each project its files. These skills keep them current at the end of every
-working session. Install all three together; they share scripts (Python 3.9+, git, and
-optionally the GitHub CLI).
+**Working sessions**
 
 | Skill | What it does |
 |---|---|
@@ -72,9 +79,7 @@ optionally the GitHub CLI).
 | `/outstanding` | Lists open work across every project from one `tasks.md` per project, plus open pull requests and follow-ups nobody recorded |
 | `/git-sweep` | Git status, previewed push, or a one-file commit across every repo in your workspace |
 
-They ask before pushing or deleting unless your own workspace rules say otherwise.
-
-### The workflow family
+**Everyday work**
 
 | Skill | What it does |
 |---|---|
@@ -84,49 +89,30 @@ They ask before pushing or deleting unless your own workspace rules say otherwis
 | `/check-cli` | Looks for a tool's built-in command before building one by hand |
 | `/new-skill` | Turns a process worth repeating into a skill |
 
-### The content family: Content Creator Kit
+They ask before pushing or deleting unless your own workspace rules say otherwise.
 
-A tool for content creators to manage their content **locally, with an AI
-agent, using the ICM / MWP folder model**. One long-form piece becomes every
-platform post: the creator writes and approves, and the agent prepares,
-adapts and publishes. Publishing goes straight to the creator's own LinkedIn,
-X, YouTube, TikTok and Instagram accounts, with no scheduling service in between. Built and proven on
-Pecuvate's own publishing before being shared here.
+</details>
 
+<details>
+<summary><b>What is in the content set</b> (2 skills)</summary>
+
+One long-form piece becomes every platform post. You write and approve; the agent prepares, adapts and publishes straight to your own accounts, with no scheduling service in between.
 
 | Skill | What it does |
 |---|---|
 | `/content-pipeline` | Sets up and runs a blog-first pipeline: stage folders, brand files, who does what, the weekly cycle |
 | `/social-connect` | Connects your own LinkedIn (profile + company Page), X, YouTube, TikTok and Instagram for direct posting — no scheduler service. One playbook per platform (app setup, reviews, form answers, known errors), a setup tracker, and a dry-run-first post command |
 
-For what MWP actually is and why it's structured this way, read
-[`mwp-spec/CONTEXT.md`](./mwp-spec/CONTEXT.md) — that's the entry point into
-the standard itself.
+</details>
 
----
+## The method behind it
 
-## Installing
+Everything here follows the Model Workspace Protocol (MWP): each file has one job, and the agent loads only what a task needs. The standard is in [`mwp-spec/`](./mwp-spec/CONTEXT.md).
 
-1. Clone this repo.
-2. Ask your AI coding agent to follow [`INSTALL.md`](./INSTALL.md).
+## Contributing
 
-It works with any agent that can read files and run commands, including Claude Code,
-Codex, Gemini CLI, Cursor and GitHub Copilot. `INSTALL.md` tells the agent where its
-own skills folder is; there is nothing to copy by hand.
-
----
+Contributions are welcome: fork the repo, create a branch, and open a pull request against `main`. `foundation/` and `My-CNS.zip` are generated from our own copy, so for those please open an issue describing the change. If you propose a change to the MWP spec (`mwp-spec/spec/`), explain the problem the current wording causes in practice.
 
 ## License
 
 MIT. See [LICENSE](./LICENSE).
-
----
-
-## Contributing
-
-Contributions are welcome. Fork the repo, create a branch, and open a pull
-request against `main`. If you're proposing a change to the MWP spec itself
-(anything under `mwp-spec/spec/`), explain the problem the current wording
-causes in practice — the spec favours one clearly-stated rule per concept over
-convenience, so a change needs to earn its place the same way the existing
-rules did.

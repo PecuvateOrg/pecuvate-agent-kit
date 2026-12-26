@@ -9,6 +9,8 @@ installed copy is rewritten to the folder you chose. Anything already there is s
 
     --replace          update: move existing copies to <to>/mwp-kit-backup/<time>/ first. Your
                        known-exceptions.md is carried over.
+    --only developer   just the skills for building software (mwp, session, workflow, and the spec)
+    --only content     just the skills for publishing content; no --workspace needed
     --skip content     leave out a family (content, session, workflow)
 """
 import argparse
@@ -19,6 +21,7 @@ import time
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent
+SETS = {"developer": ("mwp", "session", "workflow"), "content": ("content",)}
 TEXT = {".md", ".py", ".mjs", ".template"}
 EXCEPTIONS = Path("conformance") / "known-exceptions.md"
 
@@ -41,7 +44,11 @@ def main():
     ap.add_argument("--workspace")
     ap.add_argument("--replace", action="store_true")
     ap.add_argument("--skip", action="append", default=[], choices=["content", "session", "workflow"])
+    ap.add_argument("--only", choices=sorted(SETS))
     a = ap.parse_args()
+    families = [f for f in SETS.get(a.only, ("mwp", "session", "workflow", "content")) if f not in a.skip]
+    if a.workspace and "session" not in families:
+        sys.exit("--workspace needs the session skills")
     if a.workspace and not Path(a.workspace).expanduser().is_dir():
         sys.exit(f"no such folder: {a.workspace}")
     to = Path(a.to).expanduser().absolute()
@@ -50,9 +57,10 @@ def main():
     if " " in shown:
         sys.exit(f"choose a folder without spaces: {shown}")
 
-    items = [(s, to / "skills" / s.name) for family in ("mwp", "session", "workflow", "content") if family not in a.skip
+    items = [(s, to / "skills" / s.name) for family in families
              for s in sorted((KIT / "skills" / family).iterdir()) if s.is_dir()]
-    items.append((KIT / "mwp-spec", to / "mwp-spec"))
+    if "mwp" in families:
+        items.append((KIT / "mwp-spec", to / "mwp-spec"))
     backup = to / "mwp-kit-backup" / time.strftime("%Y%m%dT%H%M%S")
     skipped = []
     for source, dest in items:
