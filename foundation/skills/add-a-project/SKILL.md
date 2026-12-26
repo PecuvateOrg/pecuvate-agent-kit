@@ -30,7 +30,7 @@ A project is anything they come back to: a job, a course, a house move, a club, 
 
    Delete a heading you have nothing for, except "What is here". Never guess.
 4. Add a row to `AGENTS.md` § Projects (the project, its folder, `CONTEXT.md`) and a row to `CONTEXT.md` § Projects.
-5. Add each thing they said they still have to do to `tasks.md`.
+5. Add each thing they said they still have to do to `tasks.md`. If the project is working towards a date, add that too, for example "Party: everything ready", due that day.
 6. Tell them in one line that it is ready.
 
 Do not add empty sub-folders. Add one when there is something to put in it.

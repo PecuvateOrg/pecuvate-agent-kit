@@ -9,7 +9,7 @@ Every open task is one line in `tasks.md`. `owner` is the person; `agent` is you
 
 ## Show the list
 
-1. Read `tasks.md`, and `memory.md` § Next. If § Next names work that is not in `tasks.md`, include it and add it.
+1. Read `tasks.md`, and `memory.md` § Next. If § Next names a real piece of work that is not in `tasks.md`, include it and add it; a suggestion such as "choose what to start on" is not one.
 2. Work out today's date. Show overdue first, then due in the next 14 days, then the rest by project. In each group put theirs before yours.
 3. One plain line per task. End with the count, and suggest the one to do first and why.
 
