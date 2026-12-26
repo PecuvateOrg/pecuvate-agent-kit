@@ -1,4 +1,8 @@
-# Installing PecuvateAgentKit
+# Installing the optional extras
+
+**Only want the CNS folder?** You don't need this page. Download `My-CNS.zip` from the README and open its `START-HERE.txt`.
+If you are an agent and the user only wants the folder that remembers things, unzip `My-CNS.zip` from this repo where
+they ask, tell them to open that folder with their agent, and stop here.
 
 **This file is written as literal step-by-step instructions for an AI coding
 agent to execute on behalf of a user who just cloned this repo.** The kit works
@@ -14,7 +18,11 @@ reported as skipped. The content skills' scripts need Node 20+.
 
 ## Steps
 
-### 1. Choose the folder for your agent
+### 1. Choose the set and the folder
+
+If the user has not said, ask: "Do you want the skills for building software, for publishing content, or both?"
+
+Then choose the folder for your agent:
 
 | Agent | Install to |
 |---|---|
@@ -27,14 +35,14 @@ agents from both rows, install to both.
 
 ### 2. Install
 
-Ask the user which folder holds their projects. Then, from this repo's folder:
+From this repo's folder, run one of these. For the developer set, first ask the user which folder holds their
+projects.
 
 ```bash
-python3 install.py --to <folder from step 1> --workspace "<their projects folder>"
+python3 install.py --to <folder from step 1> --only developer --workspace "<their projects folder>"
+python3 install.py --to <folder from step 1> --only content
+python3 install.py --to <folder from step 1> --workspace "<their projects folder>"      # both
 ```
-
-This installs the MWP, session, workflow and content skills, and the spec. To leave out the
-content skills, add `--skip content`.
 
 It never overwrites. If it prints `SKIPPED`, tell the user which skills were
 already there and ask before running it again with `--replace`, which moves the old
@@ -42,16 +50,20 @@ copies to a backup folder first.
 
 ### 3. Verify
 
-Each must finish without an error. A new workspace shows `0 open`:
+For the developer set, each must finish without an error. A new workspace shows `0 open`:
 
 ```bash
 python3 <folder>/skills/outstanding/scripts/tasks.py list
 python3 <folder>/skills/git-sweep/scripts/sweep.py status
 ```
 
-Confirm `<folder>/mwp-spec/spec/CONTEXT.md` exists.
+Confirm `<folder>/mwp-spec/spec/CONTEXT.md` exists. For the content set, confirm
+`<folder>/skills/content-pipeline/SKILL.md` exists, then go to step 5.
 
-### 4. Offer to set up the workspace
+### 4. Offer to set up the workspace (developer set)
+
+If their projects folder already holds a CNS (it has a `START-HERE.txt` and its own `skills/` folder), skip this step: it
+is already set up.
 
 Installing adds skills. It does not change the user's projects, so tell them that, and offer the next step now:
 "Shall I set up your main folder and projects? I'll show you the plan first, and I won't change any existing
@@ -67,7 +79,7 @@ Tell the user to restart their agent so it picks up the new skills. If they said
 
 ---
 
-After that, `/init-mwp` sets up each new project: it asks what the project
+After the developer set, `/init-mwp` sets up each new project: it asks what the project
 is for and routes to the right scaffolding skill. `/audit-mwp` and
 `/mwp-health` work against any existing project, MWP or not. Say `/closeout` at the end of a
 session and `/outstanding` to see what is left.

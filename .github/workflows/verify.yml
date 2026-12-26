@@ -19,12 +19,15 @@ jobs:
           # original private workspace this content was exported from. A hit
           # here means a future edit reintroduced an internal path or example
           # instead of using the genericized (~/.claude/... or Acme Corp) form.
-          PATTERN='F:[\\/]Projects|C:[\\/]Users[\\/]pecul|Frameworks[\\/]MWP Framework|Empowr|Claude-Session'
+          PATTERN='F:[\\/]Projects|C:[\\/]Users[\\/]pecul|Frameworks[\\/]MWP Framework|Empowr|Zenium|shaunb|PecuvateHub|Claude-Session'
           if git grep -nIE "$PATTERN" -- . ':!.github/workflows/verify.yml'; then
             echo "::error::Found a leaked workspace-only reference — see matches above."
             exit 1
           fi
           echo "Clean — no workspace-only references found."
+
+      - name: The foundation is complete and the download matches it
+        run: python3 tests/test_foundation.py
 
       - name: Session skills install and run in an empty home folder
         run: python3 tests/test_session.py
@@ -33,7 +36,7 @@ jobs:
         run: |
           set -e
           fail=0
-          for f in skills/*/*/SKILL.md; do
+          for f in skills/*/*/SKILL.md foundation/skills/*/SKILL.md; do
             if ! head -n 10 "$f" | grep -q '^name:'; then
               echo "::error file=$f::Missing 'name:' in frontmatter"
               fail=1

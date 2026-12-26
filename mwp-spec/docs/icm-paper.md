@@ -3,6 +3,8 @@
 **JAKE VAN CLIEF, DAVID MCDERMOTT**  
 Eduba, University of Edinburgh, USA
 
+> By Jake Van Clief and David McDermott. Published at [arXiv:2603.16021](https://arxiv.org/abs/2603.16021) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This copy was converted to Markdown by Pecuvate; read the original for the authoritative text.
+
 ---
 
 ## Abstract

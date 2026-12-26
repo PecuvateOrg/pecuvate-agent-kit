@@ -136,6 +136,13 @@ class Session(unittest.TestCase):
         self.assertIn("0 open", self.py("outstanding/scripts/tasks.py", "list"))
         self.assertIn("SKIPPED", self.py("outstanding/scripts/collect.py"))
 
+    def test_each_set_installs_only_its_own_skills(self):
+        names = lambda *fs: {p.name for f in fs for p in (KIT / "skills" / f).iterdir() if p.is_dir()}
+        for only, expected in (("content", names("content")), ("developer", names("mwp", "session", "workflow"))):
+            self.install(f"~/{only}", "--only", only)
+            self.assertEqual({p.name for p in (self.home / only / "skills").iterdir()}, expected)
+            self.assertEqual((self.home / only / "mwp-spec").exists(), only == "developer")
+
     def test_reinstall_keeps_the_users_changes(self):
         mine = self.skills / "closeout" / "SKILL.md"
         mine.write_text("mine")

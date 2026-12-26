@@ -1,7 +1,9 @@
 # mwp-spec/ — The MWP Standard (Public Export)
 
-This is a public export of Pecuvate's internal MWP (Model Workspace Protocol)
-Framework specification. It is the standard that the skills in `skills/mwp/`
+The Model Workspace Protocol (MWP) was created by Jake Van Clief and David
+McDermott: [paper](https://arxiv.org/abs/2603.16021), [project](https://github.com/RinDig/Interpretable-Context-Methodology).
+This is Pecuvate's edition of it, adapted from daily use; the changes are ours,
+not theirs. It is the standard that the skills in `skills/mwp/`
 implement. Company-specific examples from the internal version have been
 genericized to a placeholder organisation — "Acme Corp" (a parent hub) and
 "Acme Widgets" / "Acme Mobile" (its child projects) — wherever the original

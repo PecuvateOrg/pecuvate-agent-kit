@@ -1,0 +1,67 @@
+START HERE
+
+This folder gives your AI a memory and a way of working. It remembers what
+you are doing, how you like things done, and what is left to do, so you
+don't start from nothing each time.
+
+
+WHAT YOU NEED
+
+- An AI app that can open a folder on your computer and change the files in
+  it. It does not matter whose. For example: the ChatGPT desktop app, the
+  Claude desktop app, or VS Code with GitHub Copilot. Some need a paid
+  plan. An ordinary chat window can't do it.
+- This folder, unzipped, somewhere you will keep it, such as Documents.
+
+There is nothing else to install.
+
+
+THE FIRST TIME
+
+1. Open your AI app.
+
+2. Give it this folder to work in: the one that has this START-HERE file
+   directly inside it. Look for "Open folder" or "Add folder". (In Claude,
+   choose "Cowork" first if you see it.) If you can't find it, ask the app:
+   "How do I give you a folder to work in?"
+
+3. Type this and send it:
+
+       Read AGENTS.md in this folder, then set me up.
+
+   If it asks whether it may change files in this folder, say yes.
+
+4. Answer its questions in your own words. Say "skip" to any you like, and
+   stop whenever you want. It carries on from there next time.
+
+
+EVERY TIME AFTER THAT
+
+Choose the same folder and start with:
+
+       Read AGENTS.md in this folder. Today I want to...
+
+Then just talk to it. For example:
+
+- To have it remember something:     "Remember that..."
+- To start something new:            "Add a project for..."
+- To see what is left to do:         "What's outstanding?"
+- To make something a routine:       "Make this a routine."
+- To finish for the day:             "Close out"
+
+Always finish with "Close out". That is when it writes down where you got to.
+
+
+GOOD TO KNOW
+
+- Everything is ordinary text files in this folder. You can open, read and
+  change any of them.
+- What the AI reads from this folder goes to the AI company you use, as in
+  any chat. Leave out anything you would not type into it.
+- Never put passwords or bank logins in here.
+- If you keep the folder in iCloud, OneDrive, Google Drive or Dropbox, you
+  also have a backup.
+- You can change to a different AI app later. Open the same folder in it and
+  it picks up where you left off.
+- If it does something odd, tell it: "That's wrong, because... Remember
+  that for next time."
