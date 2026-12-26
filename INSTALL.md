@@ -1,6 +1,6 @@
 # Installing the optional extras
 
-**Only want the CNS folder?** You don't need this page. Download `My-CNS.zip` from the README and open its `START-HERE.md`.
+**Only want the CNS folder?** You don't need this page. Download `My-CNS.zip` from the README and open its `START-HERE.txt`.
 If you are an agent and the user only wants the folder that remembers things, unzip `My-CNS.zip` from this repo where
 they ask, tell them to open that folder with their agent, and stop here.
 
@@ -62,7 +62,7 @@ Confirm `<folder>/mwp-spec/spec/CONTEXT.md` exists. For the content set, confirm
 
 ### 4. Offer to set up the workspace (developer set)
 
-If their projects folder already holds a CNS (it has a `START-HERE.md` and its own `skills/` folder), skip this step: it
+If their projects folder already holds a CNS (it has a `START-HERE.txt` and its own `skills/` folder), skip this step: it
 is already set up.
 
 Installing adds skills. It does not change the user's projects, so tell them that, and offer the next step now:

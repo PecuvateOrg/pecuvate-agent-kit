@@ -19,7 +19,7 @@ jobs:
           # original private workspace this content was exported from. A hit
           # here means a future edit reintroduced an internal path or example
           # instead of using the genericized (~/.claude/... or Acme Corp) form.
-          PATTERN='F:[\\/]Projects|C:[\\/]Users[\\/]pecul|Frameworks[\\/]MWP Framework|Empowr|Claude-Session'
+          PATTERN='F:[\\/]Projects|C:[\\/]Users[\\/]pecul|Frameworks[\\/]MWP Framework|Empowr|Zenium|shaunb|PecuvateHub|Claude-Session'
           if git grep -nIE "$PATTERN" -- . ':!.github/workflows/verify.yml'; then
             echo "::error::Found a leaked workspace-only reference — see matches above."
             exit 1

@@ -47,7 +47,9 @@ def main():
     ap.add_argument("--only", choices=sorted(SETS))
     a = ap.parse_args()
     families = [f for f in SETS.get(a.only, ("mwp", "session", "workflow", "content")) if f not in a.skip]
-    if a.workspace and "session" not in families:
+    if not families:
+        sys.exit("nothing left to install")
+    if a.workspace and "session" not in families and not (Path(a.to).expanduser() / "skills" / "outstanding").is_dir():
         sys.exit("--workspace needs the session skills")
     if a.workspace and not Path(a.workspace).expanduser().is_dir():
         sys.exit(f"no such folder: {a.workspace}")

@@ -18,17 +18,22 @@ class Foundation(unittest.TestCase):
         with zipfile.ZipFile(KIT / "My-CNS.zip") as z:
             packed = {n: z.read(n).decode("utf-8").replace("\r\n", "\n") for n in z.namelist()}
         self.assertEqual(packed, {f"My CNS/{k}": v for k, v in FILES.items()})
-        self.assertIn("My CNS/START-HERE.md", packed)
+        self.assertIn("My CNS/START-HERE.txt", packed)
 
     def test_text_files_only(self):
-        self.assertEqual([f for f in FILES if not f.endswith(".md")], [])
+        self.assertEqual([f for f in FILES if not f.endswith(".md")], ["START-HERE.txt"])
 
     def test_every_route_exists(self):
-        # skills/build-cns/ belongs to a layer that may be added later; setup checks whether it is there.
         paths = set(re.findall(r"`([A-Za-z./-]+(?:/|\.md))`", FILES["AGENTS.md"])) - {"SKILL.md"}
         for text in FILES.values():
             paths |= set(re.findall(r"`(skills/[a-z-]+/(?:SKILL\.md)?)`", text))
-        self.assertEqual([p for p in sorted(paths) if not p.startswith("skills/build-cns/") and not (BASE / p).exists()], [])
+        self.assertEqual([p for p in sorted(paths) if not (BASE / p).exists()], [])
+
+    def test_its_tasks_are_readable_by_the_developer_skills(self):
+        source = (KIT / "skills/session/outstanding/scripts/tasks.py").read_text(encoding="utf-8")
+        line = re.compile(re.search(r'^LINE = re\.compile\(r"(.+)"\)$', source, re.M)[1])
+        example = re.search(r"`(- \[ \] owner · due [^`]+)`", FILES["tasks.md"])[1].replace("YYYY-MM-DD", "2027-01-15")
+        self.assertEqual(line.match(example)[2], "2027-01-15")
 
     def test_every_skill_is_routed(self):
         for skill in (BASE / "skills").iterdir():

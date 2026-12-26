@@ -1,6 +1,6 @@
 # <Name>
 
-A CNS (Central Nervous System): one folder that tells any AI agent what is here, what the rules are and where things stand. New here? Open `START-HERE.md`.
+A CNS (Central Nervous System): one folder that tells any AI agent what is here, what the rules are and where things stand. New here? Open `START-HERE.txt`.
 
 ## What each file is for
 
@@ -19,4 +19,4 @@ A CNS (Central Nervous System): one folder that tells any AI agent what is here,
 
 Each project gets its own folder with its own `CONTEXT.md`. Everything works from these files alone.
 
-Built on the Model Workspace Protocol (MWP) by Pecuvate. Free to use, change and share (MIT licence). If a layer has been added for a particular kind of work, its folders are listed in `AGENTS.md`.
+Built on the Model Workspace Protocol (MWP) by Pecuvate. Free to use, change and share (MIT licence). Folders added for a particular kind of work are listed in `AGENTS.md`.

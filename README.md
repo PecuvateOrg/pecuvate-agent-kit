@@ -14,15 +14,20 @@ It is a set of ordinary text files. Your AI reads them at the start, follows the
 ## Get it
 
 1. **[Download My-CNS.zip](https://github.com/PecuvateOrg/pecuvate-agent-kit/raw/main/My-CNS.zip)** and unzip it somewhere you will keep it, such as Documents.
-2. Open `START-HERE.md` inside it. It tells you which app to use, what to click and what to type.
+2. Open the Claude desktop app and choose **Cowork** in the message box. If you don't see it, carry on to the next step.
+3. Give it the folder to work in: the one with `START-HERE` directly inside it. (Unzipping on Windows can put a folder inside a folder; choose the inner one.)
+4. Type: **Read AGENTS.md in this folder, then set me up.**
+
+The same steps, and what to do after the first day, are in `START-HERE.txt` inside the folder.
 
 You need an AI app that can open a folder on your computer and change the files in it, such as the Claude desktop app with a paid plan. An ordinary chat window can't do that.
 
 ## What you can say to it
 
+Start each time with "Read AGENTS.md in this folder", then:
+
 | When you want to | Say |
 |---|---|
-| Set it up | "Read AGENTS.md in this folder, then set me up." |
 | Have it remember something | "Remember that…" |
 | Start something new | "Add a project for…" |
 | See what is left to do | "What's outstanding?" |

@@ -15,7 +15,7 @@ Every open task is one line in `tasks.md`. `owner` is the person; `agent` is you
 
 ## Change the list
 
-- **Add:** `- [ ] owner · <project>: <what to do> · due YYYY-MM-DD (added YYYY-MM-DD)`. Leave out `due` when there is no date, and `<project>:` when it belongs to none. When someone else has to do it, write what the person must chase: `owner · Summer fair: check Tom has the two quotes`. If a line already covers it, change that line.
+- **Add:** `- [ ] owner · due YYYY-MM-DD · <project>: <what to do> (added YYYY-MM-DD)`. Leave out `due` when there is no date, and `<project>:` when it belongs to none. When someone else has to do it, write what the person must chase: `owner · Summer fair: check Tom has the two quotes`. If a line already covers it, change that line.
 - **Finish:** delete the line, and add one line to today's entry in `DEVLOG.md`.
 
 ## Rules
