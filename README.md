@@ -42,7 +42,7 @@ The files stay on your computer. What your AI reads from them goes to the AI com
 
 ## How far it has been tested
 
-This is new. We tested set-up, everyday use and closing out with Claude agents and invented people. We have not yet tested it on every computer or with other AI apps. If something doesn't work, please [tell us](https://github.com/PecuvateOrg/pecuvate-agent-kit/issues).
+This is new. We tested set-up, everyday use and closing out with Claude agents and invented people. We have not yet tested it inside the Claude desktop app, on Mac or Windows, or with other AI apps. If something doesn't work, please [tell us](https://github.com/PecuvateOrg/pecuvate-agent-kit/issues).
 
 ---
 
