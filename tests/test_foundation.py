@@ -29,7 +29,7 @@ class Foundation(unittest.TestCase):
         self.assertEqual([f for f, t in FILES.items() if f != "START-HERE.txt" and re.search(r"claude|chatgpt|codex", t, re.I)], [])
 
     def test_text_files_only(self):
-        self.assertEqual([f for f in FILES if not f.endswith(".md")], ["START-HERE.txt"])
+        self.assertEqual({f for f in FILES if not f.endswith(".md")}, {"START-HERE.txt", "cns.json"})
 
     def test_every_route_exists(self):
         paths = set(re.findall(r"`([A-Za-z./-]+(?:/|\.md))`", FILES["AGENTS.md"])) - {"SKILL.md"}

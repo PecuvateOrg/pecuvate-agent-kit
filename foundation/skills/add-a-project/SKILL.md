@@ -5,11 +5,11 @@ description: "Give a new piece of work its own folder, so its facts, files and w
 
 # Add a project
 
-A project is anything they come back to: a job, a course, a house move, a club, a book.
+A project is anything they come back to: a course, a house move, a club, a book.
 
 ## Steps
 
-1. Read `AGENTS.md` § Projects. If a project already covers it, use that one and say so.
+1. Read `AGENTS.md` § How the work runs. If this is one more of a kind of work there (a new client, job or piece), start it in that folder by its "Start a new one", and stop here. Then read § Projects. If a project already covers it, use that one and say so.
 2. If you do not know what it is for, ask one question: "What does a good result look like?"
 3. Create a folder named in lowercase words joined by hyphens, for example `house-move/`. Put this in its `CONTEXT.md`, filled in with what they told you:
 
