@@ -189,6 +189,21 @@ Note the Skills column in the routing table. Wire skills into specific workspace
 
 ---
 
+## Design Rules
+
+For an agent designing a structure for someone, after it has found out how that kind of work runs.
+
+1. **Research before templates.** List the stages, what goes in and out of each, the records, deadlines and approvals, and what goes wrong. Then compare the examples above. The nearest example must not decide the shape.
+2. **Knowledge and work live apart.** Lasting facts go in knowledge folders. Repeated work goes in a workflow folder that links to them and never copies them.
+3. **A stage is where the work changes kind or changes hands.** Three to seven is usual. A change that is neither is a step inside a stage.
+4. **Each stage states a contract:** what comes in, what happens, what goes out, who approves (`docs/icm-paper.md` § 3.3).
+5. **One place says where each piece of work is.** Never record its stage twice.
+6. **Give a stage its own folder only when it has its own materials.** Otherwise it is a row in the workflow's `CONTEXT.md`.
+7. **Client folders hold the work, not personal records.** The brief, plan, documents and stage belong here. Health notes, bookings, marks and payroll stay in the system that properly holds them, and the folder says where that is.
+8. **The person approves the shape before it is built.**
+
+---
+
 ## The Key Principle
 
 Context files are living documents. Edit them as projects change, as you learn what Claude needs to know, as you figure out what to cut. The people who get the most out of this system treat context files like working notes, not finished documents.

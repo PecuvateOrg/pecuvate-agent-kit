@@ -24,7 +24,7 @@ description: "Turn something done more than once into a written routine the agen
    - <Only what went wrong before, or must never happen.>
    ```
 
-4. Add a row to `AGENTS.md`, using the words the person would say.
+4. Add a row to `AGENTS.md` § Your routines, using the words the person would say.
 5. Try it on a real example, show the result, and correct the steps from what they say.
 
 If it is meant to happen at a set time, say that you can only do it when they open this folder and ask.

@@ -31,8 +31,10 @@ THE FIRST TIME
 
    If it asks whether it may change files in this folder, say yes.
 
-4. Answer its questions in your own words. Say "skip" to any you like, and
-   stop whenever you want. It carries on from there next time.
+4. Tell it where your documents are, if you have any: a folder, or a website.
+   It reads them first, shows you what it found, and asks only about what is
+   missing. Answer in your own words. Say "skip" to any you like, and stop
+   whenever you want. It carries on from there next time.
 
 
 EVERY TIME AFTER THAT
@@ -45,6 +47,7 @@ Then just talk to it. For example:
 
 - To have it remember something:     "Remember that..."
 - To start something new:            "Add a project for..."
+- To keep a document:                "File this."
 - To see what is left to do:         "What's outstanding?"
 - To make something a routine:       "Make this a routine."
 - To finish for the day:             "Close out"

@@ -9,7 +9,7 @@ A folder that gives your AI a memory and a way of working. CNS stands for Centra
 Anyone who uses an AI agent and is tired of explaining everything again each time. You don't need a business, a technical background or any coding.
 
 ### How it works
-It is a set of ordinary text files. Your AI reads them at the start, follows the routines in them, and writes down where you got to at the end. There is nothing to install.
+It is a set of ordinary text files. The first time, your AI reads what you already have, asks what is missing, looks up how your kind of work usually runs, and suggests folders to suit you. It builds nothing until you say yes. After that, it reads the files at the start of each session, follows the routines in them, and writes down where you got to at the end. There is nothing to install.
 
 ## Get it
 
@@ -34,6 +34,8 @@ Start each time with "Read AGENTS.md in this folder", then:
 | Have it remember something | "Remember that…" |
 | Start something new | "Add a project for…" |
 | See what is left to do | "What's outstanding?" |
+| Keep a document | "File this." |
+| Know the next step in work you repeat | "What happens next with…" |
 | Make something a routine | "Make this a routine." |
 | Finish for the day | "Close out" |
 
@@ -41,11 +43,11 @@ You can look through every file in [`foundation/`](./foundation/) before you dow
 
 ## Is it private?
 
-The files stay on your computer. What your AI reads from them goes to the AI company you use, as in any chat. The routines tell your AI never to store passwords, PINs or bank logins.
+The files stay on your computer. What your AI reads from them goes to the AI company you use, as in any chat. The routines tell your AI never to store passwords, PINs or bank logins. If you set it up for work, it searches the web for how that kind of work runs. It is told to leave out your name, your business and your clients.
 
 ## How far it has been tested
 
-This is new. We tested set-up, everyday use and closing out with Anthropic's Claude and OpenAI's Codex, using invented people. We have not yet tested it inside the desktop apps, on Mac or Windows, or with other AI. If something doesn't work, please [tell us](https://github.com/PecuvateOrg/pecuvate-agent-kit/issues).
+This is new. We tested set-up with Anthropic's Claude, using invented people and businesses. An earlier version was also tested with OpenAI's Codex, for set-up, everyday use and closing out. No real person has set one up yet. We have not yet tested it inside the desktop apps, on Mac or Windows, or with other AI. If something doesn't work, please [tell us](https://github.com/PecuvateOrg/pecuvate-agent-kit/issues).
 
 ---
 
