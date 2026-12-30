@@ -13,8 +13,8 @@ what the current task requires. No agent reads everything.
 
 | Layer | File / Location | Question it answers | Approx. size |
 |---|---|---|---|
-| **0** | `AGENTS.md` | Where am I? What are the rules? | ~800 tokens |
-| **1** | `CONTEXT.md` (project root) | Where do I go? What does this project contain? | ~300 tokens |
+| **0** | `AGENTS.md` | Where am I? Where do I go, and where do new things go? | ~800 tokens |
+| **1** | `CONTEXT.md` (project root) | What does this project contain? | ~300 tokens |
 | **2** | `stages/NN_name/CONTEXT.md` | What do I do at this step? | 200–500 tokens |
 | **3** | `config/`, `references/`, `shared/` | What stable rules and conventions apply? | 500–2k tokens |
 | **4** | `output/`, working files | What am I working with right now? | varies |
@@ -163,7 +163,7 @@ root and the project root. A shell handoff should surface the canonical file and
 required rules before any bulk output.
 
 A project that still has a `CLAUDE.md` is unmigrated. Move anything it holds that
-`AGENTS.md` lacks into `AGENTS.md`, then delete `AGENTS.md`. Audit and tooling read
+`AGENTS.md` lacks into `AGENTS.md`, then delete `CLAUDE.md`. Audit and tooling read
 `AGENTS.md` for routing and metadata.
 
 `agent-roles.md` is different: it is the MWP role registry for agent roles, capabilities, boundaries, inputs/outputs, and handoffs. It is not the cross-model entrypoint. Do not use lowercase `agents.md` for this role because it collides with uppercase `AGENTS.md` on case-insensitive filesystems.
@@ -180,9 +180,9 @@ Before defining what AGENTS.md contains, it is worth understanding how Claude ac
 
 Claude does not navigate a project the way a human does. A human scans a folder tree visually and builds a mental map. Claude does not scan. It reads what it is told to read. When given a task, it matches the task against the routing table and goes directly to the specified workspace. It does not browse. It does not explore.
 
-The analogy is parsing. A parser does not read the entire document to find a variable — it knows the grammar, goes directly to the matching token, and skips everything else. Claude operates the same way. The routing table is the grammar. The workspace CONTEXT.md is the schema for that variable. Token Management tells Claude which sections to skip entirely.
+The analogy is parsing. A parser does not read the entire document to find a variable — it knows the grammar, goes directly to the matching token, and skips everything else. Claude operates the same way. The routing table is the grammar. The workspace CONTEXT.md is the schema for that variable. A "do not load" line names what to skip.
 
-This has one important implication: **Claude does not need a folder structure.** A folder structure is a visual aid for humans. Claude needs to know where to go for a given task — that is the routing table's job. It needs to know what not to load — that is Token Management's job. Workspace internals are described in each workspace CONTEXT.md when Claude enters it. A folder structure adds no meaningful guidance toward the ultimate aim and costs tokens on every session to serve a human need, not Claude's.
+This has one important implication: **Claude does not need a folder structure.** A folder structure is a visual aid for humans. Claude needs to know where to go for a given task — that is the routing table's job. It needs to know what not to load — that is the job of a "do not load" line. Workspace internals are described in each workspace CONTEXT.md when Claude enters it. A folder structure adds no meaningful guidance toward the ultimate aim and costs tokens on every session to serve a human need, not Claude's.
 
 A folder structure in AGENTS.md is a symptom of an incomplete routing table. The correct fix is a more complete routing table — not a folder structure as a fallback.
 
@@ -249,6 +249,8 @@ Constraints sections are no longer required.)
 - **Then only the sections that apply.** Common ones: a task → file table for the folder's own
   files, the process in order, what comes in and goes out, the rules that apply only here. A
   section with nothing real to say is left out, not filled.
+- **Repeated work:** a folder whose work runs again and again states each input (stable reference, or
+  this run's material), the output file and where it goes.
 - **Feature folders** (one product feature per folder, e.g. `src/features/<name>/`) use: routing
   table, plug-in points (where the feature is wired into the host), rules, and how to switch it
   off or remove it.
@@ -285,9 +287,9 @@ This advantage only holds if two conditions are met: the file loads only when ge
 
 ### On-Demand Loading
 
-Reference files should never load automatically. They are triggered by task type — the routing table and Token Management section in AGENTS.md define when they are appropriate. If a reference file is being loaded on every session or every task regardless of relevance, it has effectively become a fixed cost and should be reviewed.
+Reference files should never load automatically. They are triggered by task type — the routing table in AGENTS.md defines when they are appropriate. If a reference file is being loaded on every session or every task regardless of relevance, it has effectively become a fixed cost and should be reviewed.
 
-The Token Management section in AGENTS.md is the primary control mechanism. Explicit instructions such as "do not load BoldSign reference guides unless the task involves the BoldSign integration" prevent reference files from becoming ambient context that loads by default.
+The routing table is the primary control mechanism, with a "do not load" line for a real heavy folder. Explicit instructions such as "do not load BoldSign reference guides unless the task involves the BoldSign integration" prevent reference files from becoming ambient context that loads by default.
 
 ### Internal Structure as the Token Efficiency Mechanism
 
@@ -307,9 +309,9 @@ Not all reference files carry the same cost profile. The distinction matters:
 
 **Active reference files** — loaded regularly during a specific phase of work. An integration spec during active development. An API reference during debugging. These are on-demand but frequent. Keep them lean, well-structured, and current.
 
-**Archive files** — historical records, superseded approaches, completed phase documentation. These should never load during active sessions. They must be explicitly excluded in the Token Management section and ideally stored in a clearly named archive folder so the exclusion rule is unambiguous.
+**Archive files** — historical records, superseded approaches, completed phase documentation. These should never load during active sessions. They must be excluded by a "do not load" line in AGENTS.md and ideally stored in a clearly named archive folder so the exclusion rule is unambiguous.
 
-The risk with archive files is drift — content that was once active reference material becomes historical but stays in the same location. When this happens, Token Management rules become the last line of defence. The cleaner solution is to move superseded content to an archive folder at the point it becomes historical, not later.
+The risk with archive files is drift — content that was once active reference material becomes historical but stays in the same location. When this happens, that line becomes the last line of defence. The cleaner solution is to move superseded content to an archive folder at the point it becomes historical, not later.
 
 ### The Reference File Test
 
