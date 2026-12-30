@@ -11,7 +11,8 @@ Read `NON-NEGOTIABLES.md` before doing anything; read `memory.md` at session sta
 
 | Task | Read |
 |---|---|
-| [Task, or "new X file"] | [path/CONTEXT.md] |
+| [Task] | [path/CONTEXT.md] |
+| New [script, plan, report…] → [folder it goes in] | [path/CONTEXT.md] |
 
 ## Facts
 
